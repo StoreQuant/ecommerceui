@@ -1,0 +1,207 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="price-breakdown"] {
+      /* Documented exception (§7): reads public --cui-price-breakdown-stack-below token. */
+      --_pb-stacked: calc((var(--cui-price-breakdown-stack-below) - 100cqi) * 99999);
+      --_pb-inline: calc(var(--cui-price-breakdown-stack-below) - var(--_pb-stacked));
+      --_pb-rule: calc(var(--ec-border-width) / 2);
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      inline-size: 100%;
+      min-inline-size: 0;
+      font-size: var(--ec-text-body);
+      line-height: var(--ec-leading-body);
+
+      /* Callout variant */
+      &[data-variant="callout"] {
+        & > [data-slot="price-breakdown-list"] {
+          flex-wrap: wrap;
+          align-self: stretch;
+          gap: var(--cui-space-2) var(--cui-space-4);
+          padding: var(--cui-space-3) var(--cui-space-4);
+          border: var(--_pb-rule) dashed var(--ec-sale-bg);
+          border-radius: var(--ec-radius-card);
+          background: var(--ec-savings-bg);
+          color: var(--ec-savings-fg);
+        }
+
+        & [data-slot="price-breakdown-value"][data-compare] {
+          color: var(--ec-ink-muted);
+        }
+
+        & [data-slot="price-breakdown-item"] {
+          flex: 1 1 clamp(0px, var(--_pb-stacked), 100%);
+          min-inline-size: 0;
+        }
+
+        & [data-slot="price-breakdown-label"] {
+          margin-inline: calc(var(--cui-space-2) * -1);
+        }
+
+        & [data-slot="price-breakdown-divider"] {
+          inline-size: clamp(var(--_pb-rule), var(--_pb-stacked), 100%);
+          block-size: clamp(var(--_pb-rule), var(--_pb-inline), var(--cui-space-5));
+          background: var(--ec-sale-bg);
+          color: var(--ec-sale-fg);
+        }
+      }
+
+      /* Row variant */
+      &[data-variant="row"] {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--cui-space-3) var(--cui-space-4);
+        padding-block-start: var(--cui-space-4);
+        border-block-start: var(--_pb-rule) solid var(--ec-border);
+
+        & > * {
+          min-inline-size: clamp(0px, var(--_pb-stacked), 100%);
+        }
+
+        & [data-slot="price-breakdown-list"] {
+          justify-content: flex-start;
+          gap: var(--cui-space-3);
+        }
+
+        & [data-slot="price-breakdown-item"] {
+          align-items: flex-start;
+          text-align: start;
+        }
+      }
+    }
+
+    [data-slot="price-breakdown-tab"] {
+      position: relative;
+      z-index: 1;
+      max-inline-size: calc(100% - var(--cui-space-4) * 2);
+      margin-block-end: calc(var(--cui-space-1) * -1);
+      padding: calc(var(--cui-badge-padding-y) - var(--cui-space-0-5)) var(--cui-badge-padding-x);
+      border-radius: var(--cui-radius-xs) var(--cui-radius-xs) 0 0;
+      background: var(--ec-sale-bg);
+      color: var(--ec-sale-fg);
+      font: var(--cui-weight-semibold) var(--cui-text-2xs) / calc(1em + var(--cui-space-1)) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-badge);
+      text-align: center;
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      text-wrap: balance;
+    }
+
+    [data-slot="price-breakdown-list"] {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: var(--cui-space-4);
+      min-inline-size: 0;
+    }
+
+    [data-slot="price-breakdown-item"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--cui-space-0-5);
+      text-align: center;
+    }
+
+    [data-slot="price-breakdown-label"] {
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+    }
+
+    [data-slot="price-breakdown-value"] {
+      color: var(--ec-price);
+      font: var(--ec-weight-display) var(--cui-text-xl) / var(--cui-leading-tight) var(--ec-font-ui, var(--ec-font-display));
+      white-space: nowrap;
+
+      &[data-compare] {
+        color: var(--ec-compare-at);
+        font-weight: var(--cui-weight-normal);
+      }
+
+      &[data-tone="sale"]:not([data-compare]) {
+        color: var(--ec-savings-ink, var(--ec-savings-fg));
+      }
+
+      & s {
+        text-decoration-thickness: var(--_pb-rule);
+      }
+    }
+
+    [data-slot="price-breakdown"][data-variant="callout"] > [data-slot="price-breakdown-list"] [data-slot="price-breakdown-value"][data-tone="sale"]:not([data-compare]) {
+      color: var(--ec-savings-fg);
+    }
+
+    [data-slot="price-breakdown-divider"] {
+      flex: none;
+      align-self: center;
+      inline-size: var(--_pb-rule);
+      block-size: var(--cui-space-5);
+      background: var(--ec-ink);
+    }
+
+    /* Documented exception (§7): compares wrapped child width (100%) vs container (100cqi). */
+    [data-slot="price-breakdown-aside"] {
+      --_pb-beside: calc((100cqi - 100% - 1px) * 99999);
+      --_pb-aside-gap: var(--cui-space-3);
+      display: flex;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--cui-space-0-5) var(--_pb-aside-gap);
+      inline-size: min-content;
+
+      &::before {
+        content: "";
+        flex: 1 1 0;
+        max-inline-size: clamp(0px, var(--_pb-beside), 100%);
+        margin-inline-start: clamp(calc(var(--_pb-aside-gap) * -1), var(--_pb-beside), 0px);
+      }
+
+      &:not(:has(> [data-slot="price-breakdown-chip"]))::before {
+        content: none;
+      }
+    }
+
+    [data-slot="price-breakdown-note"] {
+      order: -1;
+      min-inline-size: clamp(0px, var(--_pb-beside), 100%);
+      margin-inline-end: auto;
+      color: var(--ec-savings-ink, var(--ec-savings-fg));
+      font-size: var(--ec-text-xs);
+      font-weight: var(--ec-weight-display);
+      text-align: end;
+      white-space: nowrap;
+    }
+
+    [data-slot="price-breakdown-chip"] {
+      display: inline-block;
+      flex: none;
+      max-inline-size: 100%;
+      overflow: hidden;
+      margin-inline-start: clamp(
+        calc(var(--_pb-aside-gap) * -1),
+        max(calc(var(--_pb-beside) * -1), calc((1px - 100%) * 99999)),
+        0px
+      );
+      padding: calc(var(--cui-badge-padding-y) + var(--cui-space-0-5)) calc(var(--cui-badge-padding-x) + var(--cui-space-0-5));
+      border-radius: var(--ec-radius-input);
+      background: var(--ec-surface);
+      color: var(--ec-ink);
+      font: var(--cui-weight-semibold) var(--ec-text-xs) / var(--cui-leading-none) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-badge);
+      text-overflow: ellipsis;
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      white-space: nowrap;
+
+      & strong {
+        color: var(--ec-urgent-fg);
+        font-weight: inherit;
+      }
+    }
+  }
+}

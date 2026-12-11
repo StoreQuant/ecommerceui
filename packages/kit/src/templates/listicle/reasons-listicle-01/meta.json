@@ -1,0 +1,22 @@
+{
+  "id": "template-reasons-listicle-01",
+  "slug": "reasons-listicle-01",
+  "type": "listicle",
+  "title": "7 Reasons Why Direct-Response Presell Listicle",
+  "description": "High-converting paid-social presell listicle modeled on 5,900+ live-ad listicles: promo bar, editorial publication header, author/updated strip, 7 numbered reason blocks with custom visual frames and inline pull-stats, mid-page Us vs. Them comparison, final interactive bundle offer box, and sticky CTA.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "promo-bar-01",
+    "us-vs-them-01",
+    "offer-hero-01",
+    "risk-reversal-01",
+    "sticky-mobile-cta-01"
+  ],
+  "storequantBenchmark": {
+    "archetype": "High-Volume Presell Listicle",
+    "observedActiveAdsBand": "5,900+ concurrent paid ads",
+    "primaryTraffic": "Meta Feed & Reels Cold Acquisition",
+    "conversionPattern": "Editorial curiosity hook -> 7 scannable proof blocks -> comparison -> offer close"
+  },
+  "addedAt": "2026-12-06"
+}

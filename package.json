@@ -1,0 +1,35 @@
+{
+  "name": "ecommerceui",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Direct-response ecommerce UI kit, brand theme compiler, two-target registry (React + Tailwind via Shadcn, and plain HTML + modern CSS for Shopify, Webflow, Astro and WordPress), and open ecommerce AI skills.",
+  "homepage": "https://ecommerceui.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StoreQuant/ecommerceui.git"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build:tokens": "pnpm --filter @ecommerceui/tokens build",
+    "build:kit": "pnpm --filter @ecommerceui/kit build",
+    "build": "pnpm build:tokens && pnpm build:kit",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint:theme": "node scripts/lint-theme.mjs",
+    "lint:boundaries": "node scripts/lint-boundaries.mjs",
+    "lint:css": "node scripts/lint-modern-css.mjs",
+    "lint": "pnpm lint:theme && pnpm lint:boundaries && pnpm lint:css"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "lightningcss": "1.33.0",
+    "playwright": "1.65.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

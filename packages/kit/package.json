@@ -1,0 +1,49 @@
+{
+  "name": "@ecommerceui/kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Direct-response ecommerce UI primitives, high-converting offer/bundle selectors, framework-free Shadow DOM HTML renderers, i18n dictionaries, and Shadcn registry + plain HTML emitters.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./primitives": "./src/primitives/index.ts",
+    "./selectors": "./src/selectors/index.ts",
+    "./widgets": "./src/widgets/index.ts",
+    "./html": "./src/html/index.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./styles/commerce-kit.css": "./src/styles/commerce-kit.css",
+    "./styles.css": "./src/styles/commerce-kit.css",
+    "./styles/ec-roles.css": "./src/styles/ec-roles.css",
+    "./roles.css": "./src/styles/ec-roles.css",
+    "./shadow.css": "./src/styles/shadow.css",
+    "./shadow-storefront.css": "./src/styles/shadow-storefront.css"
+  },
+  "scripts": {
+    "build": "node scripts/build-registry.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@ecommerceui/tokens": "workspace:*",
+    "lucide-react": "^0.511.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "lightningcss": "1.33.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

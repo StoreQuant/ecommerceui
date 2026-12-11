@@ -1,0 +1,588 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@keyframes cui-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="button"] {
+      --_btn-px: var(--cui-button-padding-x);
+      --_btn-icon: var(--cui-space-5);
+      --_btn-hover: transparent;
+      --_btn-hover-border: transparent;
+      --_btn-h: var(--cui-button-height);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cui-space-2);
+      flex-shrink: 0;
+      max-inline-size: 100%;
+      min-block-size: var(--_btn-h);
+      padding: var(--cui-space-1-5) var(--_btn-px);
+      border: var(--ec-border-width) solid transparent;
+      /* A gradient fill starts at the outer edge, so it does not repeat under the transparent border as a seam. */
+      background-origin: border-box;
+      border-radius: var(--ec-radius-button);
+      font: var(--ec-cta-weight, var(--cui-weight-semibold)) var(--cui-button-font-size, var(--ec-text-body)) / var(--cui-space-5) var(--ec-font-control, var(--ec-font-ui, var(--ec-font-display)));
+      letter-spacing: var(--cui-tracking-button);
+      text-transform: var(--ec-case-button);
+      text-align: center;
+      text-decoration: none;
+      white-space: normal;
+      text-wrap: balance;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--ec-duration-fast) var(--ec-ease-out),
+        border-color var(--ec-duration-fast) var(--ec-ease-out),
+        color var(--ec-duration-fast) var(--ec-ease-out),
+        transform var(--ec-duration-fast) var(--ec-ease-out);
+
+      &[data-block] {
+        display: flex;
+        inline-size: 100%;
+
+        &:has(> [data-slot="button-label"] > [data-slot="button-price"][data-variant="bubble"] > [data-slot="button-price-compare"]) {
+          container: ec-button / inline-size;
+        }
+      }
+
+      /* A tone sets only --_tone-*, so it can change at a breakpoint. */
+      &[data-variant="primary"] {
+        --_tone-bg: var(--ec-cta-fill, var(--ec-cta-bg));
+        --_tone-fg: var(--ec-cta-fg);
+        --_tone-hover: var(--ec-cta-fill-hover, var(--ec-cta-hover));
+        --_tone-ledge: var(--ec-cta-hover);
+        --_btn-hover: var(--_tone-hover);
+        --_btn-hover-border: var(--ec-cta-border, transparent);
+        border-color: var(--ec-cta-border, transparent);
+        background: var(--_tone-bg) border-box;
+        color: var(--_tone-fg);
+        box-shadow: var(--ec-cta-primary-shadow, var(--ec-cta-shadow, none));
+      }
+
+      /* Secondary and outline take the CTA edge and --ec-cta-shadow; a shadow scoped to primary skips them. Ghost stays boxless. */
+      &[data-variant="secondary"] {
+        --_btn-hover-border: var(--ec-cta-border, transparent);
+        border-color: var(--ec-cta-border, transparent);
+        box-shadow: var(--ec-cta-shadow, none);
+      }
+
+      &[data-variant="secondary"] {
+        --_btn-hover: var(--ec-cta-secondary-fill-hover, var(--ec-border));
+        background: var(--ec-cta-secondary-fill, var(--ec-surface)) border-box;
+        color: var(--ec-ink);
+      }
+
+      &[data-variant="outline"] {
+        --_btn-hover: var(--ec-surface);
+        --_btn-hover-border: var(--ec-cta-border, color-mix(in oklab, var(--ec-border) 70%, var(--ec-ink)));
+        border-color: var(--ec-cta-border, var(--ec-border));
+        background: var(--ec-bg);
+        color: var(--ec-ink);
+        box-shadow: var(--ec-cta-shadow, none);
+
+        @supports (color: light-dark(red, red)) {
+          border-color: var(--ec-cta-border, light-dark(var(--ec-border), var(--ec-border-strong)));
+        }
+
+        &:focus-visible {
+          outline-offset: calc(var(--ec-border-width) * -1);
+        }
+
+        &[data-edge="ink"] {
+          --_btn-hover-border: var(--ec-ink);
+          border-color: var(--ec-ink);
+        }
+      }
+
+      /* edge="ink" frames a primary or secondary button too, beside a hard shadow; ghost and link stay boxless. */
+      &:is([data-variant="primary"], [data-variant="secondary"])[data-edge="ink"] {
+        --_btn-hover-border: var(--ec-ink);
+        border-color: var(--ec-ink);
+      }
+
+      &[data-tone="inverse"]:is([data-variant="primary"], [data-variant="secondary"], [data-variant="outline"])[data-edge="ink"] {
+        --_btn-hover-border: var(--ec-on-dark);
+        border-color: var(--ec-on-dark);
+      }
+
+      &[data-variant="ghost"] {
+        --_btn-hover: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+        background: transparent;
+        color: var(--ec-ink);
+      }
+
+      /* Inverse tone: on a dark or brand band */
+      &[data-tone="inverse"] {
+        &:focus-visible {
+          outline-color: var(--ec-on-dark);
+        }
+
+        /* The brand's second CTA pair when it sets one, else the on-dark pair. */
+        &[data-variant="primary"] {
+          --_tone-bg: var(--ec-cta-alt-bg, var(--ec-on-dark));
+          --_tone-fg: var(--ec-cta-alt-fg, var(--ec-dark-surface));
+          --_tone-hover: var(--ec-cta-alt-hover, color-mix(in oklab, var(--ec-cta-alt-bg, var(--ec-on-dark)) 88%, var(--ec-cta-alt-fg, var(--ec-dark-surface))));
+          --_tone-ledge: var(--ec-cta-alt-hover, var(--ec-dark-muted));
+        }
+
+        &[data-variant="secondary"] {
+          --_btn-hover: color-mix(in oklab, var(--ec-on-dark) 22%, transparent);
+          background: color-mix(in oklab, var(--ec-on-dark) 14%, transparent);
+          color: var(--ec-on-dark);
+        }
+
+        &[data-variant="outline"] {
+          --_btn-hover: color-mix(in oklab, var(--ec-on-dark) 10%, transparent);
+          --_btn-hover-border: var(--ec-cta-border, var(--ec-on-dark));
+          border-color: var(--ec-cta-border, color-mix(in oklab, var(--ec-on-dark) 40%, transparent));
+          background: transparent;
+          color: var(--ec-on-dark);
+        }
+
+        &[data-variant="ghost"] {
+          --_btn-hover: color-mix(in oklab, var(--ec-on-dark) 14%, transparent);
+          color: var(--ec-on-dark);
+        }
+      }
+
+      /* Alt tone: the second CTA pair, else the buy pair. */
+      &[data-tone="alt"][data-variant="primary"] {
+        --_btn-alt: var(--ec-cta-alt-bg, var(--ec-cta-fill, var(--ec-cta-bg)));
+        --_tone-bg: var(--_btn-alt);
+        --_tone-fg: var(--ec-cta-alt-fg, var(--ec-cta-fg));
+        --_tone-hover: var(--ec-cta-alt-hover, linear-gradient(color-mix(in oklab, currentColor 12%, transparent) 0 0) border-box, var(--_btn-alt));
+        --_tone-ledge: var(--ec-cta-alt-hover, var(--ec-cta-hover));
+      }
+
+      &[data-tone="accent"][data-variant="primary"] {
+        --_tone-bg: var(--ec-accent);
+        --_tone-fg: var(--ec-accent-fg);
+        --_tone-hover: var(--ec-accent-hover);
+        --_tone-ledge: var(--ec-accent-hover);
+      }
+
+      @media (width >= 48rem) {
+        &[data-tone-md="default"][data-variant="primary"] {
+          --_tone-bg: var(--ec-cta-fill, var(--ec-cta-bg));
+          --_tone-fg: var(--ec-cta-fg);
+          --_tone-hover: var(--ec-cta-fill-hover, var(--ec-cta-hover));
+          --_tone-ledge: var(--ec-cta-hover);
+        }
+
+        &[data-tone-md="alt"][data-variant="primary"] {
+          --_btn-alt: var(--ec-cta-alt-bg, var(--ec-cta-fill, var(--ec-cta-bg)));
+          --_tone-bg: var(--_btn-alt);
+          --_tone-fg: var(--ec-cta-alt-fg, var(--ec-cta-fg));
+          --_tone-hover: var(--ec-cta-alt-hover, linear-gradient(color-mix(in oklab, currentColor 12%, transparent) 0 0) border-box, var(--_btn-alt));
+          --_tone-ledge: var(--ec-cta-alt-hover, var(--ec-cta-hover));
+        }
+
+        &[data-tone-md="accent"][data-variant="primary"] {
+          --_tone-bg: var(--ec-accent);
+          --_tone-fg: var(--ec-accent-fg);
+          --_tone-hover: var(--ec-accent-hover);
+          --_tone-ledge: var(--ec-accent-hover);
+        }
+
+        &[data-tone-md="inverse"][data-variant="primary"] {
+          --_tone-bg: var(--ec-cta-alt-bg, var(--ec-on-dark));
+          --_tone-fg: var(--ec-cta-alt-fg, var(--ec-dark-surface));
+          --_tone-hover: var(--ec-cta-alt-hover, color-mix(in oklab, var(--ec-cta-alt-bg, var(--ec-on-dark)) 88%, var(--ec-cta-alt-fg, var(--ec-dark-surface))));
+          --_tone-ledge: var(--ec-cta-alt-hover, var(--ec-dark-muted));
+        }
+      }
+
+      &[data-shadow="hard"]:is([data-variant="primary"], [data-variant="secondary"], [data-variant="outline"]) {
+        box-shadow: var(--ec-shadow-hard, var(--ec-shadow-md));
+      }
+
+      &[data-shadow="ledge"][data-variant="primary"] {
+        box-shadow: 0 var(--cui-button-ledge) 0 var(--_tone-ledge);
+      }
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          border-color: var(--_btn-hover-border);
+          background: var(--_btn-hover) border-box;
+        }
+      }
+
+      &:is(:active, [data-popup-open]):not([data-disabled]) {
+        border-color: var(--_btn-hover-border);
+        background: var(--_btn-hover) border-box;
+      }
+
+      &:active:not([data-disabled]) {
+        transform: scale(0.98);
+      }
+
+      /* Sizes */
+      &[data-size="sm"] {
+        --_btn-px: var(--cui-space-4);
+        --_btn-icon: calc(var(--ec-space-unit) * 4.5);
+        --_btn-h: calc(var(--cui-button-height) - var(--cui-space-1));
+        font-size: var(--cui-button-font-size, var(--ec-text-sm));
+      }
+
+      &[data-size="lg"] {
+        --_btn-px: var(--cui-space-6);
+        --_btn-h: calc(var(--cui-button-height) + var(--cui-space-2));
+      }
+
+      &[data-size="xl"] {
+        --_btn-px: var(--cui-space-6);
+        --_btn-h: var(--ec-cta-height, calc(var(--cui-button-height) * 1.5));
+        font-family: var(--ec-font-cta, var(--ec-font-control, var(--ec-font-ui, var(--ec-font-display))));
+        font-size: var(--cui-button-font-size, var(--ec-text-cta, var(--ec-text-body)));
+        line-height: max(var(--cui-space-5), var(--ec-text-cta, 0px) * 1.15);
+      }
+
+      /* Circle: an icon-only button as wide as its size is tall */
+      &[data-shape="circle"] {
+        inline-size: var(--_btn-h);
+        block-size: var(--_btn-h);
+        padding: 0;
+        border-radius: var(--cui-radius-full);
+      }
+
+      /* Link */
+      &[data-variant="link"] {
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        min-block-size: 0;
+        padding: 0;
+        border-width: 0;
+        border-radius: var(--ec-radius-sm);
+        background: transparent;
+        color: var(--ec-ink);
+        text-decoration: underline;
+        text-decoration-thickness: calc(var(--ec-space-unit) * 0.25);
+        text-underline-offset: calc(var(--ec-space-unit) * 0.75);
+
+        &[data-block] {
+          margin-inline: auto;
+        }
+
+        @media (hover: hover) {
+          &:hover:not([data-disabled]) {
+            text-decoration-thickness: var(--cui-space-0-5);
+          }
+        }
+
+        &:active:not([data-disabled]) {
+          color: var(--ec-ink-muted);
+          transform: none;
+        }
+
+        &[data-tone="inverse"] {
+          color: var(--ec-on-dark);
+        }
+
+        /* 44px touch target around inline link text. */
+        &::before {
+          content: "";
+          position: absolute;
+          inset-inline: min(0px, calc((100% - var(--ec-space-unit) * 11) / 2));
+          inset-block-start: 50%;
+          block-size: calc(var(--ec-space-unit) * 11);
+          translate: 0 -50%;
+        }
+      }
+
+      /* Disabled, inactive & loading */
+      &:is([data-disabled]:not([data-loading]), [data-inactive]) {
+        color: var(--ec-ink-muted);
+
+        &:is([data-variant="primary"], [data-variant="secondary"]) {
+          border-color: transparent;
+          background: var(--ec-cta-disabled-bg, color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg)));
+          color: var(--ec-cta-disabled-fg, var(--ec-ink-muted));
+          box-shadow: none;
+        }
+
+        &[data-tone="inverse"] {
+          color: var(--ec-dark-muted);
+        }
+
+        &[data-tone="inverse"]:is([data-variant="primary"], [data-variant="secondary"]) {
+          background: color-mix(in oklab, var(--ec-on-dark) 12%, transparent);
+        }
+      }
+
+      &[data-disabled]:not([data-loading], [data-inactive]) {
+        cursor: not-allowed;
+      }
+
+      &[data-inactive] {
+        cursor: default;
+      }
+
+      &[data-loading] {
+        cursor: progress;
+
+        [data-slot="button-label"] {
+          opacity: 0;
+        }
+      }
+
+      &:is([data-size="sm"], [data-size="md"]):not([data-variant="link"]):has([data-slot="button-description"]) {
+        min-block-size: max(calc(var(--ec-space-unit) * 14), calc(var(--cui-button-height) + var(--cui-space-2)));
+      }
+
+      /* Split layout */
+      &[data-layout="split"] [data-slot="button-label"] {
+        flex: 1;
+        justify-content: flex-start;
+        text-align: start;
+
+        & > :last-child:not(:first-child) {
+          margin-inline-start: auto;
+        }
+      }
+
+      &[data-layout="split"] [data-slot="button-text"] {
+        align-items: flex-start;
+      }
+    }
+
+    [data-slot="button-label"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cui-space-2);
+    }
+
+    [data-slot="button-spinner"] {
+      position: absolute;
+      inset: 0;
+      inline-size: var(--cui-indicator-size);
+      block-size: var(--cui-indicator-size);
+      margin: auto;
+      border: var(--ec-border-width) solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: var(--cui-radius-full);
+      animation: cui-spin calc(var(--cui-duration-slow) * 2) linear infinite;
+    }
+
+    [data-slot="button-icon"] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+
+      & > svg {
+        inline-size: var(--_btn-icon);
+        block-size: var(--_btn-icon);
+      }
+    }
+
+    /* Pinned start/end regions keep label centered */
+    [data-slot="button"]:not([data-layout="split"]) > [data-slot="button-label"] {
+      &:has(> :is([data-position="start"], [data-position="end"])) {
+        flex: 1;
+      }
+
+      & > :is([data-position="start"], [data-position="end"]) {
+        flex: 1 1 0;
+      }
+
+      & > [data-position="start"] {
+        justify-content: flex-start;
+        margin-inline-end: calc(var(--cui-space-2) * -1);
+
+        & > * {
+          margin-inline-end: var(--cui-space-2);
+        }
+      }
+
+      & > [data-position="end"] {
+        justify-content: flex-end;
+        margin-inline-start: calc(var(--cui-space-2) * -1);
+
+        & > * {
+          margin-inline-start: var(--cui-space-2);
+        }
+      }
+
+      &:has(> [data-position="end"]):not(:has(> [data-position="start"]))::before {
+        content: "";
+        flex: 1 1 0;
+        margin-inline-end: calc(var(--cui-space-2) * -1);
+      }
+
+      &:has(> [data-position="start"]):not(:has(> [data-position="end"]))::after {
+        content: "";
+        flex: 1 1 0;
+        margin-inline-start: calc(var(--cui-space-2) * -1);
+      }
+
+      &:has(> [data-slot="button-price"][data-variant="plain"]):not(:has(> :is([data-position="start"], [data-position="end"]))) {
+        flex-wrap: wrap;
+        gap: 0 var(--cui-space-1);
+
+        & > [data-position="inline"]:not(:last-child) {
+          margin-inline-end: var(--cui-space-1);
+        }
+
+        & > [data-position="inline"]:not(:first-child) {
+          margin-inline-start: var(--cui-space-1);
+        }
+      }
+
+      &:not(:has(> :is([data-position="start"], [data-position="end"]))) > [data-slot="button-price"][data-variant="plain"] {
+        margin-inline-start: 0;
+      }
+
+      &:has(> :is([data-position="start"], [data-position="end"])) > [data-slot="button-text"]:has(+ [data-slot="button-price"][data-variant="plain"]) {
+        align-items: flex-end;
+        align-self: last baseline;
+        text-align: end;
+      }
+
+      &:has(> :is([data-position="start"], [data-position="end"])) > [data-slot="button-text"] + [data-slot="button-price"][data-variant="plain"] {
+        align-self: last baseline;
+      }
+    }
+
+    [data-slot="button"]:not([data-layout="split"]) > [data-slot="button-label"]:has(> [data-slot="button-price"][data-variant="bubble"]:last-child):not(:has(> :is([data-position="start"], [data-position="end"])), :has([data-slot="button-description"])),
+    [data-slot="button"][data-layout="split"] > [data-slot="button-label"]:has(> [data-slot="button-price"][data-variant="bubble"]:last-child):not(:has([data-slot="button-description"])) {
+      flex-wrap: wrap;
+      row-gap: var(--cui-space-1);
+    }
+
+    [data-slot="button-text"] {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: inherit;
+      gap: var(--cui-space-0-5);
+    }
+
+    [data-slot="button-description"] {
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-medium);
+      line-height: var(--cui-space-4);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    [data-slot="button-price"] {
+      display: inline-flex;
+      flex: none;
+      align-items: baseline;
+      gap: var(--cui-space-1-5);
+      letter-spacing: 0;
+      white-space: nowrap;
+
+      &[data-variant="plain"] {
+        gap: var(--cui-space-1);
+
+        &:not(:first-child) {
+          margin-inline-start: calc(var(--cui-space-1) * -1);
+        }
+      }
+
+      &[data-variant="bubble"] {
+        gap: var(--cui-button-price-gap, var(--cui-space-1-5));
+        align-items: center;
+        min-block-size: var(--cui-button-price-height, calc(var(--ec-space-unit) * 7));
+        padding: 0 var(--cui-space-3);
+        border-radius: var(--cui-button-price-radius, var(--ec-radius-badge));
+        background: color-mix(in oklab, currentColor 14%, transparent);
+        font-size: var(--ec-text-sm);
+
+        & > [data-slot="button-price-compare"] {
+          opacity: 1;
+          font-weight: var(--cui-button-price-compare-weight, var(--cui-weight-normal));
+        }
+      }
+    }
+
+    /* The price pill in a buy button: brand.json roles.cta.chip, its fill and the struck price on it. */
+    [data-slot="button"][data-variant="primary"]:not([data-tone], [data-tone-md]) [data-slot="button-price"][data-variant="bubble"] {
+      background: var(--ec-cta-chip-bg, color-mix(in oklab, currentColor 14%, transparent));
+
+      & > [data-slot="button-price-compare"] {
+        color: var(--ec-cta-chip-compare, inherit);
+      }
+    }
+
+    [data-slot="button"][data-block] > [data-slot="button-label"] > [data-slot="button-price"][data-variant="bubble"] > [data-slot="button-price-compare"] {
+      overflow: hidden;
+    }
+
+    @container ec-button (inline-size < 260px) {
+      [data-slot="button-price"][data-variant="bubble"] > [data-slot="button-price-compare"] {
+        max-inline-size: 0;
+        margin-inline-end: calc(var(--cui-button-price-gap, var(--cui-space-1-5)) * -1);
+      }
+    }
+
+    @container ec-button (inline-size < 268px) {
+      [data-slot="button"]:not([data-size="lg"], [data-size="xl"]) > [data-slot="button-label"] > [data-slot="button-price"][data-variant="bubble"] > [data-slot="button-price-compare"] {
+        max-inline-size: 0;
+        margin-inline-end: calc(var(--cui-button-price-gap, var(--cui-space-1-5)) * -1);
+      }
+    }
+
+    @container ec-button (inline-size < 276px) {
+      [data-slot="button"][data-size="sm"] > [data-slot="button-label"] > [data-slot="button-price"][data-variant="bubble"] > [data-slot="button-price-compare"] {
+        max-inline-size: 0;
+        margin-inline-end: calc(var(--cui-button-price-gap, var(--cui-space-1-5)) * -1);
+      }
+    }
+
+    [data-slot="button-price-compare"] {
+      font-weight: var(--cui-weight-normal);
+
+      & s {
+        text-decoration-thickness: calc(var(--ec-border-width) / 2);
+      }
+    }
+
+    [data-slot="button-price-amount"] {
+      font-weight: var(--cui-weight-semibold);
+    }
+
+    [data-slot="button-counter-region"] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+    }
+
+    [data-slot="button-counter"] {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      min-inline-size: var(--cui-space-6);
+      block-size: var(--cui-space-6);
+      padding: 0 var(--cui-space-2-5);
+      border-radius: var(--ec-radius-badge);
+      background: color-mix(in oklab, currentColor 18%, transparent);
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-semibold);
+      line-height: var(--cui-leading-none);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    /* Disabled/inactive pills keep contrast solid */
+    [data-slot="button"]:is([data-disabled]:not([data-loading]), [data-inactive]) {
+      & :is([data-slot="button-counter"], [data-slot="button-price"][data-variant="bubble"]) {
+        background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+      }
+
+      &:is([data-variant="primary"], [data-variant="secondary"]) :is([data-slot="button-counter"], [data-slot="button-price"][data-variant="bubble"]) {
+        background: var(--ec-bg);
+      }
+    }
+  }
+}

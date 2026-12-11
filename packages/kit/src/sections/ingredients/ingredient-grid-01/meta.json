@@ -1,0 +1,15 @@
+{
+  "id": "section-ingredient-grid-01",
+  "slug": "ingredient-grid-01",
+  "role": "ingredients",
+  "title": "3-Column Clinical Ingredient Breakdown Grid",
+  "description": "Three-column clinical formula breakdown featuring custom inline molecular/botanical SVG icons, monospace dosage badges, benefit headlines, mechanism copy, and purity verification strip.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 41290,
+    "topVerticals": ["Supplements", "Skincare", "Functional Nutrition"],
+    "avgConversionRole": "Mechanism-of-action education & dosage transparency proof"
+  },
+  "addedAt": "2026-12-06"
+}

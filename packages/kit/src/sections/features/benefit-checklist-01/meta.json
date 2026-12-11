@@ -1,0 +1,15 @@
+{
+  "id": "section-benefit-checklist-01",
+  "slug": "benefit-checklist-01",
+  "role": "features",
+  "title": "Split Visual & Scannable DR Benefit Checklist",
+  "description": "High-scannability split layout combining a custom vector product/benefit visual frame with a 5-point checked direct-response benefit stack, primary CTA, and reassurance note.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 51040,
+    "topVerticals": ["Supplements", "Skincare", "Fitness", "Home Goods"],
+    "avgConversionRole": "Mid-page value stacking & rapid mobile scannability"
+  },
+  "addedAt": "2026-12-06"
+}

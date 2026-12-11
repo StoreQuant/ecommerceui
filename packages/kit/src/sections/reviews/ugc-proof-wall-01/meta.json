@@ -1,0 +1,15 @@
+{
+  "id": "section-ugc-proof-wall-01",
+  "slug": "ugc-proof-wall-01",
+  "role": "reviews",
+  "title": "Verified Buyer UGC Proof Wall",
+  "description": "High-trust review wall featuring an aggregate summary header, fractional star ratings, interactive outcome filter pills, verified-buyer badges, and responsive 3-column review cards.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 54320,
+    "topVerticals": ["Supplements", "Beauty", "Apparel", "Pet Wellness"],
+    "avgConversionRole": "Social proof density & outcome-specific objection resolution"
+  },
+  "addedAt": "2026-12-06"
+}

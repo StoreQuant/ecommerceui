@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#1F3D2B",
+    "accent": "#FF5A1F",
+    "surface": "#FFFDF6",
+    "ink": "#141414",
+    "darkSurface": "#13261B"
+  },
+  "typography": {
+    "fontDisplay": "Georgia, \"Times New Roman\", serif",
+    "fontBody": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "typeScale": "display",
+    "fontUi": "\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "buttonWeight": 800,
+    "buttonCase": "uppercase",
+    "optionCase": "uppercase",
+    "labelCase": "none",
+    "uiWeight": 800,
+    "fontControl": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "fontAccent": "\"Times New Roman\", Times, serif",
+    "sizes": { "h2": { "min": 30, "max": 52 }, "body": 16 },
+    "displayTracking": 0.01,
+    "displayLeading": 1,
+    "bodyLeading": 1.5
+  },
+  "geometry": {
+    "radius": 8,
+    "borderWidth": 2,
+    "shadowStyle": "hard",
+    "buttonRadius": "pill",
+    "borderTone": "ink",
+    "pageMax": 1280,
+    "radiusScale": { "card": 1, "field": 1, "chip": "pill" }
+  },
+  "density": "default",
+  "motion": "snappy",
+  "meta": { "brandName": "Stress Pop (fixture)" },
+  "roles": {
+    "cta": { "bg": "#22C55E", "fg": "#FFFFFF", "border": "#141414", "shadow": "md", "scope": "primary" },
+    "ctaAlt": { "bg": "#FFD60A", "fg": "#141414" },
+    "control": { "track": "#141414", "fg": "#FFFDF6", "thumb": "#B6F000", "thumbFg": "#141414", "thumbShadow": "none", "thumbBorder": "#FFFDF6" },
+    "accentBadge": { "bg": "#FF5A1F", "fg": "#141414" },
+    "info": { "bg": "#1F3D2B", "fg": "#FFFDF6" },
+    "surfaceAlt": "#F4EFE1",
+    "bandTint": "#FFE9A8",
+    "option": "#FAF5E6",
+    "banner": { "bg": "#1F3D2B" },
+    "selected": { "ring": "#B6F000", "width": 3, "fill": "#F8FFE0", "mark": "#1F3D2B", "shadow": "sm", "banner": { "bg": "#B6F000", "fg": "#141414" } },
+    "sale": "#E11D48",
+    "popular": { "bg": "#FFD60A", "fg": "#141414" },
+    "star": "#141414",
+    "headingInk": "#1F3D2B",
+    "chip": { "bg": "#141414", "fg": "#FFFFFF" },
+    "countdown": { "bg": "#141414", "fg": "#B6F000" },
+    "promo": {
+      "bg": { "angle": 90, "stops": ["#C2410C", "#BE185D"] },
+      "fg": "#FFFFFF",
+      "title": "#FFF3B0"
+    }
+  }
+}

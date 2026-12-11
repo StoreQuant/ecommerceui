@@ -1,0 +1,16 @@
+{
+  "id": "template-clinical-offer-pdp-02",
+  "slug": "clinical-offer-pdp-02",
+  "type": "sales-page",
+  "title": "Clinical Daily Essentials Offer PDP",
+  "description": "High-converting clinical daily supplement offer PDP featuring a slim announcement strip, 4:5 ratio-locked gallery with thumbnails, canonical 3-tile BuyBox with Subscribe vs. Buy Once and order bump, dark peak clinical trial metrics band, researcher advisory split with dosage ledger, interactive VolumeTable savings breakdown, 6-row Us vs. Them comparison table, verified reviews, 60-day guarantee, FAQ accordion, and live-synced StickyBuyBar.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [],
+  "storequantBenchmark": {
+    "archetype": "Clinical Daily Essentials Offer PDP",
+    "observedActiveAdsBand": "3,100+ concurrent paid ads",
+    "primaryTraffic": "Meta / YouTube Direct-Response Acquisition",
+    "conversionPattern": "3-tile quantity BuyBox + Subscribe toggle + Dark clinical trial peak + Interactive VolumeTable"
+  },
+  "addedAt": "2026-12-06"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "template-scratch-offer-01",
+  "slug": "scratch-offer-01",
+  "type": "sales-page",
+  "title": "Interactive Scratch-to-Win Mystery Offer Page",
+  "description": "High-engagement direct-response mystery offer page modeled on proven US D2C gamified acquisition funnels: live urgency promo bar, interactive canvas ScratchCard and 3-tier mystery PrizeCards that dynamically unlock discounted pricing and bonus gifts inside a live TierSelector buy box, 3-step How It Works strip, dark-band Before/After confidence timeline, verified buyer reviews, 100% Dry-Guarantee, objection FAQ, and synced sticky CTA.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "promo-bar-01",
+    "risk-reversal-01",
+    "dr-faq-01",
+    "sticky-mobile-cta-01"
+  ],
+  "selectorsUsed": [
+    "scratch-card",
+    "prize-cards",
+    "tier-selector",
+    "before-after"
+  ],
+  "storequantBenchmark": {
+    "archetype": "Gamified Scratch-to-Win Offer Funnel",
+    "observedActiveAdsBand": "1,800+ concurrent paid ads",
+    "primaryTraffic": "Meta / TikTok Cold Acquisition & Retargeting",
+    "conversionPattern": "Interactive scratch reveal -> mystery gift flip -> dynamic promo unlock in 3-tier buy box"
+  },
+  "addedAt": "2026-12-06"
+}

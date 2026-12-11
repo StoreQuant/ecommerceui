@@ -1,0 +1,40 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="bundle-builder"] {
+      display: grid;
+      gap: var(--cui-space-4);
+      min-inline-size: 0;
+    }
+
+    [data-slot="bundle-builder-header"] {
+      display: grid;
+      gap: var(--cui-space-2);
+      min-inline-size: 0;
+    }
+
+    [data-slot="bundle-builder-heading-row"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--cui-space-1) var(--cui-space-3);
+    }
+
+    [data-slot="bundle-builder-title"] {
+      color: var(--ec-ink);
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+      font-size: var(--ec-text-sm);
+      font-weight: var(--ec-weight-display);
+    }
+
+    [data-slot="bundle-builder-count"] {
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-sm);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+}

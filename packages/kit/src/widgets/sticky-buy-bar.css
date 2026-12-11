@@ -1,0 +1,193 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="sticky-buy-bar"] {
+      container: ec-sticky-buy-bar / inline-size;
+      display: none;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: var(--cui-sticky-buy-bar-z-index);
+      border-block-start: calc(var(--ec-border-width) / 2) solid var(--cui-sticky-buy-bar-border, var(--ec-border));
+      background: var(--cui-sticky-buy-bar-bg, var(--ec-bg));
+      box-shadow: var(--cui-sticky-buy-bar-shadow);
+      color: var(--cui-sticky-buy-bar-fg, var(--ec-ink));
+      font: var(--cui-weight-normal) var(--ec-text-sm) / var(--cui-leading-snug) var(--cui-sticky-buy-bar-font-family, var(--ec-font-body));
+      opacity: 0;
+      translate: 0 100%;
+      transition-property: translate, opacity, display;
+      transition-duration: var(--ec-duration-base);
+      transition-timing-function: var(--cui-ease-in-out);
+      transition-behavior: allow-discrete;
+
+      &[data-position="fixed"] {
+        position: fixed;
+      }
+
+      &[data-position="sticky"] {
+        position: sticky;
+      }
+
+      &[data-open] {
+        display: block;
+        opacity: 1;
+        translate: 0 0;
+        transition-timing-function: var(--ec-ease-out);
+      }
+
+      /* content="always": a narrow bar keeps the product line and a button column of at least its least width; a wide bar is unchanged. */
+      &[data-content="always"] {
+        --_sbb-hide-below: 0px;
+
+        & > [data-slot="sticky-buy-bar-inner"] {
+          grid-template-columns: auto minmax(0, 1fr) max-content;
+        }
+
+        & [data-slot="sticky-buy-bar-actions"] {
+          min-inline-size: clamp(min(var(--cui-sticky-buy-bar-action-min-width), 100cqi - var(--cui-space-8)), (100cqi - var(--cui-sticky-buy-bar-narrow-below)) * 999, var(--cui-sticky-buy-bar-action-width));
+          max-inline-size: var(--cui-sticky-buy-bar-action-width);
+        }
+      }
+
+      /* A pill in a bottom corner, as wide as what it holds. */
+      &:is([data-placement="corner-start"], [data-placement="corner-end"]) {
+        --cui-sticky-buy-bar-narrow-below: 0px;
+        container-type: normal;
+        inline-size: fit-content;
+        max-inline-size: calc(100% - var(--cui-sticky-buy-bar-corner-offset) * 2);
+        margin-block-end: max(var(--cui-sticky-buy-bar-corner-offset), env(safe-area-inset-bottom));
+        margin-inline: var(--cui-sticky-buy-bar-corner-offset) auto;
+        border: calc(var(--ec-border-width) / 2) solid var(--cui-sticky-buy-bar-border, var(--ec-border));
+        border-radius: var(--cui-radius-full);
+        corner-shape: var(--cui-corner-shape);
+
+        & > [data-slot="sticky-buy-bar-inner"] {
+          grid-template-columns: auto minmax(0, max-content) max-content;
+          padding: var(--cui-sticky-buy-bar-corner-padding);
+        }
+
+        &:has([data-slot="sticky-buy-bar-content"]) > [data-slot="sticky-buy-bar-inner"] {
+          padding-inline-start: var(--cui-space-4);
+        }
+      }
+
+      &[data-placement="corner-end"] {
+        margin-inline: auto var(--cui-sticky-buy-bar-corner-offset);
+      }
+    }
+
+    @starting-style {
+      [data-slot="sticky-buy-bar"][data-open][data-ready] {
+        opacity: 0;
+        translate: 0 100%;
+      }
+    }
+
+    [data-slot="sticky-buy-bar-inner"] {
+      box-sizing: content-box;
+      display: grid;
+      grid-template-columns: auto minmax(0, max-content) minmax(min(100%, var(--cui-sticky-buy-bar-action-min-width)), 1fr);
+      grid-template-rows: auto auto;
+      align-items: center;
+      max-inline-size: var(--cui-sticky-buy-bar-max-width);
+      margin-inline: auto;
+      padding-block: var(--cui-space-2-5) max(var(--cui-space-2-5), env(safe-area-inset-bottom));
+      padding-inline: max(var(--cui-space-4), env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    :is([data-slot="sticky-buy-bar-media"], [data-slot="sticky-buy-bar-content"]) {
+      grid-row: 1;
+      overflow: hidden;
+      margin-inline-end: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, var(--cui-space-3));
+    }
+
+    [data-slot="sticky-buy-bar-media"] {
+      grid-column: 1;
+      inline-size: var(--cui-sticky-buy-bar-media-size);
+      block-size: var(--cui-sticky-buy-bar-media-size);
+      max-inline-size: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, var(--cui-sticky-buy-bar-media-size));
+      max-block-size: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, var(--cui-sticky-buy-bar-media-size));
+      border-radius: var(--cui-radius-image);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-surface);
+
+      & > :is(img, picture, video, svg) {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    [data-slot="sticky-buy-bar-content"] {
+      grid-column: 2;
+      display: grid;
+      align-content: center;
+      gap: var(--cui-space-0-5);
+      min-inline-size: 0;
+      max-inline-size: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, 100cqi);
+      max-block-size: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, 100cqi);
+      margin-inline-end: clamp(0px, (100cqi - var(--_sbb-hide-below, var(--cui-sticky-buy-bar-narrow-below))) * 999, var(--cui-space-4));
+    }
+
+    [data-slot="sticky-buy-bar-title"] {
+      overflow: hidden;
+      font: var(--cui-weight-semibold) var(--ec-text-body) / calc(var(--ec-space-unit) * 5)
+        var(--cui-sticky-buy-bar-font-family, var(--ec-font-ui, var(--ec-font-display)));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    [data-slot="sticky-buy-bar-description"] {
+      overflow: hidden;
+      color: var(--cui-sticky-buy-bar-fg, var(--ec-ink-muted));
+      line-height: calc(var(--ec-space-unit) * 5);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    [data-slot="sticky-buy-bar"] [data-slot="sticky-buy-bar-description"] [data-slot="price"][data-slot] {
+      font-size: inherit;
+    }
+
+    [data-slot="sticky-buy-bar-actions"] {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      align-items: center;
+      justify-self: end;
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: max(var(--cui-sticky-buy-bar-action-width), clamp(0px, (var(--cui-sticky-buy-bar-narrow-below) - 100cqi + 1px) * 999, 100cqi));
+
+      & > * {
+        grid-row: 1;
+      }
+
+      & > [data-slot="sticky-buy-bar-note"] {
+        grid-row: 2;
+        margin-block-start: var(--cui-space-1);
+        color: var(--cui-sticky-buy-bar-fg, var(--ec-ink-muted));
+        font-size: var(--ec-text-xs);
+        line-height: calc(var(--ec-space-unit) * 4);
+        text-align: center;
+      }
+
+      &:only-child {
+        justify-self: center;
+      }
+    }
+
+    [data-slot="sticky-buy-bar"] [data-slot="sticky-buy-bar-actions"] > [data-slot="button"] {
+      inline-size: 100%;
+
+      /* A link keeps its own width, centred, in the bar's ink: a strip with one link. */
+      &[data-variant="link"] {
+        justify-self: center;
+        inline-size: fit-content;
+        color: var(--cui-sticky-buy-bar-fg, var(--ec-ink));
+      }
+    }
+  }
+}

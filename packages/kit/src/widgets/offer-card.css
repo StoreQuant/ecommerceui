@@ -1,0 +1,467 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="offer-card"] {
+      --_oc-roomy: calc((6cqi - var(--cui-offer-card-padding)) * 999 + var(--cui-offer-card-padding));
+      --_oc-pad: clamp(var(--cui-space-4), calc(var(--cui-offer-card-padding) - (var(--cui-offer-card-padding) - 6cqi) * 4), var(--cui-offer-card-padding));
+      --_oc-pad-top: var(--_oc-pad);
+      --_oc-wide: calc((100cqi - (var(--cui-offer-card-split-from) - 100cqi) * 999) * 999);
+      container: ec-offer-card / inline-size;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      border: var(--ec-border-width) var(--cui-offer-card-border-style) var(--cui-offer-card-border, var(--ec-border));
+      border-radius: var(--cui-offer-card-radius, var(--ec-radius-card));
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-bg);
+      color: var(--ec-ink);
+      font: var(--cui-weight-normal) var(--ec-text-sm) / var(--ec-leading-body) var(--ec-font-body);
+
+      &[data-tone="ink"] :is([data-slot="offer-card-perk"], [data-slot="offer-card-guarantee"]) {
+        color: var(--ec-ink);
+      }
+
+      /* Variants */
+      &[data-variant="featured"] {
+        border-color: var(--cui-offer-card-border, var(--ec-selected-border));
+      }
+
+      &[data-variant="muted"] {
+        border-color: transparent;
+        background: var(--ec-surface);
+
+        & [data-slot="offer-card-media"] {
+          background: var(--ec-bg);
+        }
+
+        & [data-slot="offer-card-actions"] > [data-slot="button"]:is([data-disabled]:not([data-loading]), [data-inactive]):not([data-variant="link"]) {
+          border-color: var(--ec-border-strong);
+        }
+      }
+
+      &:has(> [data-slot="offer-card-ribbon"]) {
+        --_oc-pad-top: max(var(--_oc-pad), var(--cui-space-6));
+      }
+
+      /* Alignment */
+      &[data-align="center"] {
+        & [data-slot="offer-card-content"] {
+          align-items: center;
+          text-align: center;
+        }
+
+        & [data-slot="included-list"][data-variant="chips"] {
+          justify-content: center;
+        }
+
+        & [data-slot="offer-card-perk"]::before,
+        & [data-slot="offer-card-perk"]::after {
+          content: "";
+          flex: 1 1 0;
+          min-inline-size: var(--cui-space-3);
+          block-size: calc(var(--ec-border-width) / 2);
+          background: var(--ec-border);
+        }
+
+        & [data-slot="offer-card-description"] {
+          text-wrap: balance;
+        }
+      }
+
+      &[data-align="start"] [data-slot="offer-card-content"] {
+        align-items: flex-start;
+        text-align: start;
+      }
+
+      /* Stacked sibling collapse */
+      & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"] {
+        margin-block-start: 0;
+      }
+
+      & > [data-slot="offer-card-media"] ~ [data-slot="offer-card-content"] {
+        padding-block-start: 0;
+      }
+
+      & > [data-slot="offer-card-media"][data-flush]:has(~ [data-slot="offer-card-content"]) {
+        border-start-start-radius: var(--_oc-r);
+        border-start-end-radius: var(--_oc-r);
+      }
+
+      & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"][data-flush] {
+        border-end-start-radius: var(--_oc-r);
+        border-end-end-radius: var(--_oc-r);
+      }
+
+      /* Split layout */
+      &[data-layout="split"] {
+        --_oc-basis: clamp(0px, calc(var(--_oc-wide) * -1), 100%);
+        flex-flow: row wrap;
+        align-items: center;
+
+        & [data-slot="offer-card-media"] {
+          flex: 1 1 var(--_oc-basis);
+          align-self: stretch;
+          min-inline-size: 0;
+        }
+
+        & [data-slot="offer-card-media"]::before {
+          padding-block-end: clamp(calc(100% * var(--_oc-ratio)), var(--_oc-wide), 100%);
+          padding-block-end: round(clamp(calc(100% * var(--_oc-ratio)), var(--_oc-wide), 100%), 1px);
+        }
+
+        & [data-slot="offer-card-media"][data-ratio] {
+          align-self: center;
+        }
+
+        & [data-slot="offer-card-media"][data-ratio]::before {
+          padding-block-end: round(calc(100% * var(--_oc-ratio)), 1px);
+        }
+
+        /* ratio={{ stacked, split }}: one shape stacked, another beside the copy. */
+        & [data-slot="offer-card-media"][data-ratio-split] {
+          align-self: center;
+        }
+
+        & [data-slot="offer-card-media"][data-ratio-split]::before {
+          --_oc-shape: calc(clamp(0px, calc(var(--_oc-wide) * -1), 100% * var(--_oc-ratio)) + clamp(0px, var(--_oc-wide), 100% * var(--_oc-ratio-split)));
+          padding-block-end: var(--_oc-shape);
+          padding-block-end: round(var(--_oc-shape), 1px);
+        }
+
+        & [data-slot="offer-card-content"] {
+          flex: 1 1 var(--_oc-basis);
+        }
+
+        &[data-split="5:4"] [data-slot="offer-card-media"] {
+          flex-grow: 0;
+          flex-basis: max(var(--_oc-basis), 400% / 9);
+        }
+
+        &[data-split="3:2"] [data-slot="offer-card-media"] {
+          flex-grow: 0;
+          flex-basis: max(var(--_oc-basis), 40%);
+        }
+
+        & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"] {
+          margin-block-start: clamp(0px, var(--_oc-wide), var(--_oc-pad-top));
+          margin-inline-start: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-pad));
+        }
+
+        & > [data-slot="offer-card-media"] ~ [data-slot="offer-card-content"] {
+          padding-block-start: clamp(0px, var(--_oc-wide), var(--_oc-pad-top));
+          padding-inline-start: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-pad));
+        }
+
+        & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"][data-flush] {
+          margin: 0;
+        }
+
+        /* Flush: outer corners follow the card, beside the copy when wide and above or below it when narrow. */
+        & > [data-slot="offer-card-media"][data-flush]:has(~ [data-slot="offer-card-content"]) {
+          border-start-end-radius: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-r));
+          border-end-start-radius: clamp(0px, var(--_oc-wide), var(--_oc-r));
+        }
+
+        & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"][data-flush] {
+          border-start-end-radius: clamp(0px, var(--_oc-wide), var(--_oc-r));
+          border-end-start-radius: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-r));
+        }
+      }
+
+      /* mediaSide: the row runs backwards, so the shot changes side when split and the written order holds when stacked. */
+      &[data-layout="split"]:is([data-media-side="end"]:has(> [data-slot="offer-card-media"] ~ [data-slot="offer-card-content"]), [data-media-side="start"]:has(> [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"])) {
+        flex-direction: row-reverse;
+      }
+
+      &[data-layout="split"][data-media-side="end"] {
+        & > [data-slot="offer-card-media"]:has(~ [data-slot="offer-card-content"]) {
+          margin-inline-start: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-pad));
+        }
+
+        & > [data-slot="offer-card-media"] ~ [data-slot="offer-card-content"] {
+          padding-inline-start: var(--_oc-pad);
+        }
+
+        & > [data-slot="offer-card-media"][data-flush]:has(~ [data-slot="offer-card-content"]) {
+          margin: 0;
+          border-start-start-radius: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-r));
+          border-start-end-radius: var(--_oc-r);
+          border-end-end-radius: clamp(0px, var(--_oc-wide), var(--_oc-r));
+          border-end-start-radius: 0;
+        }
+      }
+
+      &[data-layout="split"][data-media-side="start"] {
+        & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"] {
+          margin-inline: var(--_oc-pad) clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-pad));
+        }
+
+        & > [data-slot="offer-card-content"] ~ [data-slot="offer-card-media"][data-flush] {
+          margin: 0;
+          border-start-start-radius: clamp(0px, var(--_oc-wide), var(--_oc-r));
+          border-start-end-radius: 0;
+          border-end-end-radius: clamp(0px, calc(var(--_oc-wide) * -1), var(--_oc-r));
+          border-end-start-radius: var(--_oc-r);
+        }
+      }
+
+      /* Flush media gives the copy its full padding back. */
+      & > [data-slot="offer-card-media"][data-flush] ~ [data-slot="offer-card-content"] {
+        padding: var(--_oc-pad-top) var(--_oc-pad) var(--_oc-pad);
+      }
+
+      & [data-slot="offer-card-actions"] > [data-slot="button"] {
+        inline-size: 100%;
+      }
+
+      /* The deadline paints the clock in the urgent pair; tone="inherit" keeps the text colour it sits in. */
+      & [data-slot="offer-card-deadline"] [data-slot="countdown"]:not([data-tone="inherit"]) {
+        --_cui-countdown-figure: var(--ec-urgent-fg);
+        --_cui-countdown-tile: var(--ec-urgent-bg);
+      }
+
+      & [data-slot="offer-card-deadline"] [data-slot="countdown"] {
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+      }
+    }
+
+    /* Ribbon */
+    [data-slot="offer-card-ribbon"] {
+      position: absolute;
+      inset-block-start: calc(var(--ec-border-width) * -0.5);
+      inset-inline-start: 50%;
+      z-index: 1;
+      overflow: hidden;
+      max-inline-size: calc(100% - var(--cui-space-8));
+      padding: var(--cui-offer-card-ribbon-padding, calc(var(--cui-badge-padding-y) + var(--cui-space-0-5)) calc(var(--cui-badge-padding-x) + var(--cui-space-0-5)));
+      border-radius: var(--cui-offer-card-ribbon-radius, var(--ec-radius-badge));
+      background: var(--ec-badge-accent-bg, var(--ec-selected-border));
+      color: var(--ec-badge-accent-fg, var(--ec-selected-border-fg, var(--ec-brand-fg)));
+      font: var(--cui-offer-card-ribbon-weight) var(--cui-offer-card-ribbon-font-size, var(--ec-text-xs)) / var(--cui-leading-none) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-badge);
+      text-overflow: ellipsis;
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      white-space: nowrap;
+      translate: -50% -50%;
+
+      &[data-variant="sale"] {
+        background: var(--ec-sale-bg);
+        color: var(--ec-sale-fg);
+      }
+
+      &[data-variant="urgency"] {
+        background: var(--ec-urgent-bg);
+        color: var(--ec-urgent-fg);
+      }
+
+      &[data-size="lg"] {
+        padding: var(--cui-offer-card-ribbon-padding, var(--cui-space-1-5) var(--cui-space-4));
+        font-size: var(--cui-offer-card-ribbon-font-size, var(--ec-text-sm));
+      }
+
+      &[data-size="xl"] {
+        padding: var(--cui-offer-card-ribbon-padding, var(--cui-space-2) var(--cui-space-4));
+        font-size: var(--cui-offer-card-ribbon-font-size, var(--ec-text-lead));
+      }
+
+      &:dir(rtl) {
+        translate: 50% -50%;
+      }
+    }
+
+    /* Media */
+    [data-slot="offer-card-media"] {
+      --_oc-ratio: calc(9 / 16);
+      position: relative;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      flex: none;
+      overflow: hidden;
+      margin: var(--_oc-pad-top) var(--_oc-pad) var(--_oc-pad);
+      border-radius: var(--cui-radius-image);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-surface);
+
+      &::before {
+        content: "";
+        padding-block-end: calc(100% * var(--_oc-ratio));
+        padding-block-end: round(calc(100% * var(--_oc-ratio)), 1px);
+      }
+
+      &:is([data-ratio="landscape"], [data-ratio-stacked="landscape"]) {
+        --_oc-ratio: calc(3 / 4);
+      }
+
+      &:is([data-ratio="square"], [data-ratio-stacked="square"]) {
+        --_oc-ratio: 1;
+      }
+
+      &:is([data-ratio="portrait"], [data-ratio-stacked="portrait"]) {
+        --_oc-ratio: calc(5 / 4);
+      }
+
+      &[data-ratio-split="wide"] {
+        --_oc-ratio-split: calc(9 / 16);
+      }
+
+      &[data-ratio-split="landscape"] {
+        --_oc-ratio-split: calc(3 / 4);
+      }
+
+      &[data-ratio-split="square"] {
+        --_oc-ratio-split: 1;
+      }
+
+      &[data-ratio-split="portrait"] {
+        --_oc-ratio-split: calc(5 / 4);
+      }
+
+      &[data-flush] {
+        --_oc-r: calc(var(--cui-offer-card-radius, var(--ec-radius-card)) - var(--ec-border-width));
+        margin: 0;
+        border-radius: 0;
+      }
+
+      &::before,
+      & > * {
+        grid-area: 1 / 1;
+      }
+
+      & :is(img, video) {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        max-inline-size: none;
+        block-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    /* Content & typography */
+    [data-slot="offer-card-content"] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cui-space-3);
+      min-inline-size: 0;
+      padding: var(--_oc-pad-top) var(--_oc-pad) var(--_oc-pad);
+
+      & > :is([data-slot^="offer-card-"], [data-slot="included-list"]) {
+        align-self: stretch;
+      }
+    }
+
+    [data-slot="offer-card-perk"] {
+      display: flex;
+      align-items: center;
+      gap: var(--cui-space-3);
+      color: var(--ec-positive-fg);
+      font: var(--cui-weight-semibold) var(--ec-text-xs) / calc(1em + var(--cui-space-1)) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-wide);
+      text-transform: uppercase;
+    }
+
+    [data-slot="offer-card-title"] {
+      margin: 0;
+      padding: 0;
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+      font-size: clamp(var(--cui-text-xl), calc(var(--cui-text-xl) + var(--_oc-roomy)), var(--cui-text-2xl));
+      font-weight: var(--cui-offer-card-title-weight, var(--ec-weight-display));
+      line-height: calc(1em + var(--cui-space-1));
+      letter-spacing: normal;
+      text-transform: none;
+      text-wrap: balance;
+    }
+
+    [data-slot="offer-card-discount"] {
+      color: var(--ec-savings-ink, var(--ec-savings-fg));
+    }
+
+    [data-slot="offer-card-description"] {
+      color: var(--ec-ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Actions, deadline & terms */
+    [data-slot="offer-card-actions"] {
+      display: grid;
+      gap: var(--cui-space-2-5);
+      margin-block-start: var(--cui-space-2);
+      text-align: center;
+    }
+
+    [data-slot="offer-card-guarantee"] {
+      color: var(--ec-positive-fg);
+      font-weight: var(--cui-offer-card-guarantee-weight, var(--cui-weight-semibold));
+      line-height: calc(1em + var(--cui-space-1));
+    }
+
+    [data-slot="offer-card-deadline"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0 var(--cui-space-1);
+      color: var(--ec-ink-muted);
+      font: var(--cui-weight-semibold) var(--ec-text-xs) / calc(1em + var(--cui-space-1)) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-wide);
+      text-transform: uppercase;
+
+      & :is(strong, b) {
+        color: var(--ec-urgent-fg);
+        font-weight: var(--ec-weight-display);
+      }
+
+      & [data-slot="countdown-clock"] {
+        letter-spacing: normal;
+      }
+    }
+
+    [data-slot="offer-card-terms"] {
+      display: flex;
+      justify-content: center;
+      min-block-size: var(--cui-space-10);
+      margin: 0;
+      padding: var(--cui-space-2) var(--cui-space-1);
+      border: calc(var(--ec-border-width) / 2) dashed var(--cui-offer-card-terms-border);
+      border-radius: var(--ec-radius-input);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-urgent-bg);
+      color: var(--cui-offer-card-terms-fg, var(--ec-urgent-fg));
+      list-style: none;
+      line-height: calc(1em + var(--cui-space-1));
+
+      /* variant="plain": a hairline row on the card's own ground, ink labels and alert-ink values. */
+      &[data-variant="plain"] {
+        border-style: solid;
+        border-color: var(--ec-border);
+        background: transparent;
+        color: var(--cui-offer-card-terms-fg, var(--ec-ink));
+
+        & :is(strong, b) {
+          color: var(--ec-alert-ink, var(--ec-ink));
+        }
+      }
+    }
+
+    [data-slot="offer-card-term"] {
+      flex: 0 1 auto;
+      align-content: center;
+      padding-inline: var(--cui-space-2);
+      text-wrap: balance;
+
+      & + [data-slot="offer-card-term"] {
+        border-inline-start: calc(var(--ec-border-width) / 2) solid var(--ec-border-strong);
+      }
+
+      & :is(strong, b) {
+        color: var(--ec-urgent-fg);
+        font-weight: var(--cui-weight-semibold);
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "template-starter-kit-offer-01",
+  "slug": "starter-kit-offer-01",
+  "type": "sales-page",
+  "title": "High-AOV Starter Kit & Free Gift Stack Offer Page",
+  "description": "High-AOV Starter Kit direct-response offer page featuring an urgent bundle banner, compact 4:3 kit gallery with thumbnails, interactive flavor VariantSwatch selector, live RewardProgress and GiftRewards milestone unlock stack, TierSelector with Subscribe & Save, 4-item retail value-stack breakdown, 5-ingredient transparency strip with clean-label comparison, verified customer proof wall, 30-day empty-bag guarantee, FAQ accordion, and StickyBuyBar.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [],
+  "storequantBenchmark": {
+    "archetype": "Starter Kit & Free Gift Stack Offer Page",
+    "observedActiveAdsBand": "2,800+ concurrent paid ads",
+    "primaryTraffic": "Meta / Instagram Cold & Retargeting",
+    "conversionPattern": "Flavor swatch + Milestone gift unlocks + Itemized retail value stack + Clean-label contrast"
+  },
+  "addedAt": "2026-12-06"
+}

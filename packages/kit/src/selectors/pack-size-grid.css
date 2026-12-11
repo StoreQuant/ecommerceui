@@ -1,0 +1,36 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="pack-size-grid"] {
+      display: grid;
+      gap: var(--cui-space-4);
+      min-inline-size: 0;
+
+      /* 84px floor for 3-up mobile tiles. */
+      & [data-slot="selector-group"][data-columns="3"] {
+        --cui-selector-column-min-width: calc(var(--ec-space-unit) * 21);
+        --cui-selector-price-line-height: calc(1em + var(--cui-space-1));
+
+        & [data-slot="selector-card-title"] {
+          font-size: var(--ec-text-sm);
+        }
+
+        & [data-slot="selector-card-description"] {
+          font-size: var(--ec-text-xs);
+        }
+
+        & [data-slot="price-note"] {
+          font-size: var(--cui-text-2xs);
+        }
+      }
+
+      & [data-pack-perks] {
+        inline-size: 100%;
+        padding-block-start: var(--cui-space-2);
+        border-block-start: max(1px, calc(var(--ec-border-width) / 2)) solid var(--ec-border);
+      }
+    }
+  }
+}

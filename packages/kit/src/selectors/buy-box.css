@@ -1,0 +1,66 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="buy-box"] {
+      display: grid;
+      gap: var(--cui-space-4);
+      min-inline-size: 0;
+
+      /* Keep 3 quantity tiles side-by-side down to 320px phones (84px floor). */
+      & [data-buy-box-tiles] {
+        --cui-selector-column-min-width: calc(var(--ec-space-unit) * 21);
+        --cui-card-padding-x: var(--cui-space-1);
+        --cui-selector-price-line-height: calc(1em + var(--cui-space-1));
+      }
+    }
+
+    [data-slot="buy-box-section"] {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    [data-slot="buy-box-legend"] {
+      margin-block-end: var(--cui-space-2);
+      padding: 0;
+      color: var(--ec-ink);
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+      font-size: var(--ec-text-sm);
+      font-weight: var(--ec-weight-display);
+    }
+
+    [data-slot="buy-box-footer"] {
+      display: grid;
+      gap: var(--cui-space-2);
+    }
+
+    [data-slot="buy-box-assurances"] {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--cui-space-1) var(--cui-space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      line-height: var(--cui-space-4);
+    }
+
+    [data-slot="buy-box-assurance"] {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cui-space-1);
+
+      & svg {
+        flex: none;
+        inline-size: var(--cui-space-3);
+        block-size: var(--cui-space-3);
+        color: var(--ec-positive-fg);
+      }
+    }
+  }
+}

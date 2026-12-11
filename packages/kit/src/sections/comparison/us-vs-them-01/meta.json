@@ -1,0 +1,15 @@
+{
+  "id": "section-us-vs-them-01",
+  "slug": "us-vs-them-01",
+  "role": "comparison",
+  "title": "Us vs. Leading Brands Comparison Matrix",
+  "description": "High-converting direct-response comparison table with highlighted winner column, semantic check/cross/partial indicators, cost-per-serving row, and mobile horizontal scroll safety.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 39480,
+    "topVerticals": ["Supplements", "Skincare", "Beverage", "Wellness Devices"],
+    "avgConversionRole": "Mid-funnel differentiation & competitive objection killer"
+  },
+  "addedAt": "2026-12-06"
+}

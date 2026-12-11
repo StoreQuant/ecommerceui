@@ -1,0 +1,94 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec-base {
+  .cui-root {
+    min-inline-size: 0;
+    color: var(--ec-ink);
+    font: var(--cui-weight-normal) var(--ec-text-sm) / var(--ec-leading-body) var(--ec-font-body);
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :where([data-slot]) :where(p, h1, h2, h3, h4, ul, ol, li, figure, s),
+    :where(p, h1, h2, h3, h4, ul, ol, li, figure, s):where([data-slot]) {
+      margin: 0;
+      padding: 0;
+    }
+
+    :where(button[data-slot]) {
+      appearance: none;
+      min-inline-size: 0;
+      min-block-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: normal;
+      text-transform: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(svg[aria-hidden="true"]) {
+      display: block;
+      flex: none;
+    }
+
+    :where([data-slot]):focus-visible {
+      outline: 2px solid var(--ec-ring);
+      outline-offset: 2px;
+    }
+
+    .cui-sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    &[data-motion="off"] {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+      /* Keep loading spinner rotating when decorative motion is disabled. */
+      *:not([data-slot="button-spinner"]),
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cui-root {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+      *:not([data-slot="button-spinner"]),
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+      }
+    }
+  }
+}

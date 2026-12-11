@@ -1,0 +1,168 @@
+{
+  "blueprint-a": {
+    "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+    "colors": {
+      "brand": "#0B4F9C",
+      "accent": "#0EA5A4",
+      "surface": "#FFFFFF",
+      "ink": "#0F172A",
+      "darkSurface": "#0B1F3A"
+    },
+    "typography": {
+      "fontDisplay": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+      "fontBody": "\"Inter\", system-ui, sans-serif",
+      "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+      "typeScale": "default"
+    },
+    "geometry": {
+      "radius": 8,
+      "borderWidth": 1,
+      "shadowStyle": "subtle"
+    },
+    "density": "default",
+    "motion": "snappy",
+    "meta": {
+      "brandName": "Verve Labs",
+      "logoUrl": "https://cdn.vervelabs.com/brand/mark.svg",
+      "currency": "USD",
+      "locale": "en-US"
+    }
+  },
+  "blueprint-b": {
+    "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+    "colors": {
+      "brand": "#E0431F",
+      "accent": "#F5B700",
+      "surface": "#FFFDF7",
+      "ink": "#22101A",
+      "darkSurface": "#2B0D24"
+    },
+    "typography": {
+      "fontDisplay": "\"Bricolage Grotesque\", system-ui, sans-serif",
+      "fontBody": "\"DM Sans\", system-ui, sans-serif",
+      "fontMono": "\"Space Mono\", ui-monospace, monospace",
+      "typeScale": "editorial"
+    },
+    "geometry": {
+      "radius": 16,
+      "borderWidth": 2,
+      "shadowStyle": "elevated"
+    },
+    "density": "compact",
+    "motion": "snappy",
+    "meta": {
+      "brandName": "SolPop",
+      "logoUrl": "https://cdn.solpop.co/logo.svg",
+      "currency": "USD",
+      "locale": "en-US"
+    }
+  },
+  "blueprint-c": {
+    "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+    "colors": {
+      "brand": "#1A1816",
+      "accent": "#8C6D46",
+      "surface": "#FAF8F5",
+      "ink": "#1A1816",
+      "darkSurface": "#161412"
+    },
+    "typography": {
+      "fontDisplay": "\"Cormorant Garamond\", Georgia, serif",
+      "fontBody": "\"Switzer\", system-ui, sans-serif",
+      "typeScale": "editorial"
+    },
+    "geometry": {
+      "radius": 0,
+      "borderWidth": 1,
+      "shadowStyle": "none"
+    },
+    "density": "spacious",
+    "motion": "smooth",
+    "meta": {
+      "brandName": "Atelier Sable",
+      "logoUrl": "https://cdn.ateliersable.com/wordmark.svg",
+      "currency": "EUR",
+      "locale": "fr-FR"
+    }
+  },
+  "adversarial: neon yellow CTA": {
+    "colors": {
+      "brand": "#FFFF00",
+      "accent": "#00FFCC",
+      "surface": "#FFFFFF",
+      "ink": "#111111"
+    },
+    "typography": {
+      "fontDisplay": "system-ui, sans-serif",
+      "fontBody": "system-ui, sans-serif"
+    },
+    "geometry": {
+      "radius": 22
+    },
+    "density": "default"
+  },
+  "adversarial: pastel mint CTA": {
+    "colors": {
+      "brand": "#A7F3D0",
+      "accent": "#FDE68A",
+      "surface": "#FFFFFF",
+      "ink": "#111827"
+    },
+    "typography": {
+      "fontDisplay": "system-ui, sans-serif",
+      "fontBody": "system-ui, sans-serif"
+    },
+    "geometry": {
+      "radius": 22
+    },
+    "density": "default"
+  },
+  "adversarial: mid-tone orange trap": {
+    "colors": {
+      "brand": "#F59E0B",
+      "accent": "#2EA8A8",
+      "surface": "#FFFFFF",
+      "ink": "#1E293B"
+    },
+    "typography": {
+      "fontDisplay": "system-ui, sans-serif",
+      "fontBody": "system-ui, sans-serif"
+    },
+    "geometry": {
+      "radius": 22
+    },
+    "density": "default"
+  },
+  "adversarial: weak gray ink": {
+    "colors": {
+      "brand": "#3B82F6",
+      "accent": "#EC4899",
+      "surface": "#FFFFFF",
+      "ink": "#9CA3AF"
+    },
+    "typography": {
+      "fontDisplay": "system-ui, sans-serif",
+      "fontBody": "system-ui, sans-serif"
+    },
+    "geometry": {
+      "radius": 22
+    },
+    "density": "default"
+  },
+  "adversarial: dark ground mid-tone": {
+    "colors": {
+      "brand": "#3B82F6",
+      "accent": "#10B981",
+      "surface": "#090B10",
+      "ink": "#888888"
+    },
+    "typography": {
+      "fontDisplay": "system-ui, sans-serif",
+      "fontBody": "system-ui, sans-serif"
+    },
+    "geometry": {
+      "radius": 22
+    },
+    "density": "default"
+  }
+}

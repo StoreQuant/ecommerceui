@@ -1,0 +1,19 @@
+{
+  "id": "template-editorial-story-01",
+  "slug": "editorial-story-01",
+  "type": "advertorial",
+  "title": "Editorial Health Journal Advertorial with Sticky Offer Rail",
+  "description": "High-converting native editorial advertorial featuring publication masthead + subtle advertorial disclosure, editorial hook headline, author portrait byline, 2-column 64ch reading layout with 320px sticky studio-photo offer rail, problem vs. solution editorial split bands with hairline callout strips, clinical proof quote, canonical TierSelector conversion box, authentic reader comments with portrait avatars, and 60-day guarantee.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "risk-reversal-01",
+    "sticky-mobile-cta-01"
+  ],
+  "storequantBenchmark": {
+    "archetype": "Editorial Native Advertorial",
+    "observedActiveAdsBand": "3,100+ concurrent paid ads",
+    "primaryTraffic": "Meta Cold Native & Taboola / Outbrain Discovery",
+    "conversionPattern": "Editorial curiosity lede -> problem vs. solution split bands -> clinical proof quote -> sticky rail & canonical TierSelector close"
+  },
+  "addedAt": "2026-12-06"
+}

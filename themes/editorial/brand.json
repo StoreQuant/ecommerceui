@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#1A1816",
+    "accent": "#7C5E3C",
+    "surface": "#FAF8F5",
+    "ink": "#1A1816",
+    "darkSurface": "#141210"
+  },
+  "typography": {
+    "fontDisplay": "Georgia, \"Times New Roman\", serif",
+    "fontBody": "\"Inter\", system-ui, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "typeScale": "editorial"
+  },
+  "geometry": {
+    "radius": 0,
+    "borderWidth": 1,
+    "shadowStyle": "none"
+  },
+  "density": "spacious",
+  "motion": "smooth",
+  "meta": {
+    "brandName": "Atelier Sable",
+    "currency": "EUR",
+    "locale": "fr-FR"
+  }
+}

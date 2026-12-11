@@ -1,0 +1,216 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    &:has(> [data-slot="promo-bar"][data-sticky]:only-child) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--cui-promo-bar-z-index);
+    }
+
+    /* Promo roles paint every variant; a gradient fill keeps --_bar-bg flat. */
+    [data-slot="promo-bar"] {
+      --_bar-bg: var(--ec-sale-bg);
+      --_bar-fill: var(--ec-promo-bg, var(--_bar-bg));
+      --_bar-fg: var(--ec-promo-fg, var(--ec-sale-fg));
+      --_bar-title: var(--ec-promo-title, var(--_bar-fg));
+      --_bar-close: var(--cui-space-8);
+      --_bar-hit: calc(var(--ec-space-unit) * 11);
+      container: ec-promo-bar / inline-size;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cui-space-1) var(--cui-space-6);
+      inline-size: 100%;
+      min-block-size: var(--cui-promo-bar-min-height);
+      padding: var(--cui-space-1-5) var(--cui-space-4);
+      background: var(--_bar-fill);
+      color: var(--_bar-fg);
+      font: var(--cui-weight-normal) var(--ec-text-sm) / var(--cui-space-5) var(--ec-font-body);
+      text-align: center;
+
+      /* Variants */
+      &[data-variant="tint"] {
+        --_bar-bg: var(--ec-savings-bg);
+        --_bar-fg: var(--ec-promo-fg, var(--ec-ink));
+        --_bar-title: var(--ec-promo-title, var(--ec-promo-fg, var(--ec-savings-fg)));
+
+        & [data-slot="countdown-clock"]:is([data-variant="boxed"], [data-variant="panel"]) {
+          --_cui-countdown-figure: var(--ec-sale-fg);
+          --_cui-countdown-caption: var(--ec-sale-fg);
+          --_cui-countdown-tile: var(--ec-sale-bg);
+        }
+      }
+
+      &[data-variant="inverse"] {
+        --_bar-bg: var(--ec-dark-surface);
+        --_bar-fg: var(--ec-promo-fg, var(--ec-on-dark));
+      }
+
+      &[data-sticky] {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: var(--cui-promo-bar-z-index);
+      }
+
+      &:has([data-slot="promo-bar-description"]) {
+        min-block-size: max(var(--cui-promo-bar-min-height), calc(var(--ec-space-unit) * 14));
+      }
+
+      &:has([data-slot="countdown-clock"]) {
+        row-gap: var(--cui-space-2);
+      }
+
+      &:has([data-slot="promo-bar-close"]) {
+        padding-inline: calc(var(--_bar-close) + var(--cui-space-4));
+      }
+
+      /* A clock inherits its color: the bar's, or its own box's. */
+      &[data-slot] [data-slot="countdown"] {
+        --_cui-countdown-figure: currentColor;
+        --_cui-countdown-caption: currentColor;
+        --_cui-countdown-separator: currentColor;
+        color: inherit;
+        line-height: inherit;
+      }
+
+      & [data-slot="countdown-clock"]:is([data-variant="boxed"], [data-variant="panel"]) {
+        --_cui-countdown-figure: var(--_bar-bg);
+        --_cui-countdown-caption: var(--_bar-bg);
+        --_cui-countdown-tile: var(--_bar-fg);
+      }
+
+      & [data-slot="countdown-expired"][data-active] {
+        font-weight: var(--ec-weight-display);
+      }
+
+      &[data-slot] [data-slot="button"][data-variant="link"] {
+        color: var(--_bar-fg);
+      }
+
+      & [data-slot="button"][data-variant="link"]:active:not([data-disabled]) {
+        color: color-mix(in oklab, var(--_bar-fg) 72%, transparent);
+      }
+
+      & [data-slot="button"][data-variant="link"]:focus-visible {
+        outline-color: var(--_bar-fg);
+      }
+    }
+
+    @container ec-promo-bar (inline-size < 448px) {
+      [data-slot="promo-bar"]:not([data-countdown="inline"]):has([data-slot="countdown-clock"]) > [data-slot="countdown"] {
+        min-inline-size: 100%;
+        margin-block-end: var(--cui-space-1);
+      }
+    }
+
+    [data-slot="promo-bar-content"] {
+      display: grid;
+      /* One track that can shrink, so a long title wraps instead of widening the bar. */
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--cui-space-0-5);
+      min-inline-size: 0;
+    }
+
+    [data-slot="promo-bar-title"] {
+      color: var(--_bar-title);
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+      font-weight: var(--ec-weight-display);
+      text-wrap: balance;
+    }
+
+    [data-slot="promo-bar-description"] {
+      font-size: var(--ec-text-xs);
+      line-height: var(--cui-space-4);
+      text-wrap: balance;
+    }
+
+    [data-slot="promo-bar-deadline"] {
+      min-inline-size: 0;
+      font-weight: var(--ec-weight-display);
+      text-wrap: balance;
+    }
+
+    /* Action link */
+    [data-slot="promo-bar-action"] {
+      position: relative;
+      min-inline-size: 0;
+      border-radius: var(--ec-radius-sm);
+      color: var(--_bar-fg);
+      font-weight: var(--ec-weight-display);
+      text-decoration: underline;
+      text-decoration-thickness: calc(var(--ec-space-unit) * 0.25);
+      text-underline-offset: calc(var(--ec-space-unit) * 0.75);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      /* 44px touch target around inline link text. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline: min(0px, calc((100% - var(--_bar-hit)) / 2));
+        inset-block-start: 50%;
+        block-size: var(--_bar-hit);
+        translate: 0 -50%;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: var(--cui-space-0-5);
+        }
+      }
+
+      &:active {
+        color: color-mix(in oklab, var(--_bar-fg) 72%, transparent);
+      }
+
+      &:focus-visible {
+        outline-color: var(--_bar-fg);
+      }
+    }
+
+    /* Close button */
+    [data-slot="promo-bar-close"] {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--cui-space-2);
+      display: grid;
+      place-items: center;
+      inline-size: var(--_bar-close);
+      block-size: var(--_bar-close);
+      margin-block: auto;
+      border-radius: var(--ec-radius-input);
+      color: var(--_bar-fg);
+      transition: background-color var(--ec-duration-fast) var(--ec-ease-out);
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc((var(--_bar-close) - var(--_bar-hit)) / 2);
+      }
+
+      & > svg {
+        inline-size: var(--cui-space-4);
+        block-size: var(--cui-space-4);
+      }
+
+      &:focus-visible {
+        outline-color: var(--_bar-fg);
+        outline-offset: calc(var(--cui-space-0-5) * -1);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: color-mix(in oklab, currentColor 14%, transparent);
+        }
+      }
+
+      &:active {
+        background: color-mix(in oklab, currentColor 24%, transparent);
+      }
+    }
+  }
+}

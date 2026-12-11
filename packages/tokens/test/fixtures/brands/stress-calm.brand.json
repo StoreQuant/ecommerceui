@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#D6336C",
+    "accent": "#1D4ED8",
+    "surface": "#FFFFFF",
+    "ink": "#1B2430"
+  },
+  "typography": {
+    "fontDisplay": "\"Avenir Next\", \"Segoe UI\", system-ui, sans-serif",
+    "fontBody": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontUi": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "displayWeight": 400,
+    "buttonWeight": 500,
+    "uiWeight": 500,
+    "sizes": { "hero": { "min": 36, "max": 64 }, "h1": 40, "h3": 22, "lead": 18 }
+  },
+  "geometry": {
+    "radius": 8,
+    "buttonRadius": 3,
+    "shadowStyle": "subtle",
+    "pageMax": 1360,
+    "radiusScale": { "chip": 0.25 }
+  },
+  "density": "spacious",
+  "meta": { "brandName": "Stress Calm (fixture)" },
+  "roles": {
+    "cta": { "bg": "#3BA55D", "fg": "#FFFFFF", "hover": "#2F8A4C" },
+    "ctaAlt": "#0B2A4A",
+    "brandInk": "#A61E4D",
+    "accent": { "fg": "#FFFFFF", "subtle": "#E7EEFC" },
+    "inkMuted": "#3A4656",
+    "control": { "thumb": "#0B2A4A" },
+    "accentBadge": "#1D4ED8",
+    "info": "#E7EEFC",
+    "surfaceAlt": "#F3F6FA",
+    "bandTint": "#FCEEF3",
+    "selected": { "ring": "#D6336C", "width": 1, "fill": "#D6336C", "fg": "#FFFFFF" },
+    "sale": { "bg": "#B42318", "fg": "#FFFFFF" },
+    "savings": { "bg": "#FDECEA", "fg": "#B42318" },
+    "urgent": { "bg": "#FFF4E5", "fg": "#93370D" },
+    "positive": { "bg": "#E8F5EE", "fg": "#17663A" },
+    "popular": "#1B2430",
+    "headingInk": "#0B2A4A",
+    "highlight": "#D6336C",
+    "mark": "#FFE9A8",
+    "chip": "#EAF0F7",
+    "promo": { "bg": "#0B2A4A", "fg": "#FFFFFF" }
+  }
+}

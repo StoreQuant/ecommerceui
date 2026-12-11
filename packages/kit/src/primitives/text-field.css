@@ -1,0 +1,233 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="text-field"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--cui-space-1-5);
+      min-inline-size: 0;
+      color: var(--ec-ink);
+      font-family: var(--ec-font-body);
+    }
+
+    [data-slot="text-field-label"] {
+      color: var(--cui-text-field-label-color, var(--ec-ink));
+      font: var(--cui-text-field-label-weight, var(--cui-weight-semibold)) var(--ec-text-sm) / var(--cui-space-5)
+        var(--cui-text-field-label-font-family, var(--ec-font-ui, var(--ec-font-display)));
+
+      &[data-hidden] {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    [data-slot="text-field-control"] {
+      --_tf-edge: var(--cui-text-field-edge-width, var(--ec-border-width));
+      --_tf-action: calc(var(--cui-text-field-height) - var(--cui-text-field-padding) * 2 - var(--_tf-edge) * 2);
+      --_tf-input: calc(var(--cui-text-field-height) - var(--_tf-edge) * 2);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--cui-space-2);
+      min-block-size: var(--cui-text-field-height);
+      padding: var(--cui-text-field-padding);
+      padding-inline-start: var(--cui-text-field-inset);
+      border: var(--_tf-edge) solid var(--cui-text-field-border, var(--ec-border-strong));
+      border-radius: var(--cui-text-field-radius, var(--ec-radius-input));
+      corner-shape: var(--cui-corner-shape);
+      background: var(--cui-text-field-bg, var(--ec-bg));
+      color: var(--ec-ink);
+      cursor: text;
+      transition: border-color var(--ec-duration-fast) var(--ec-ease-out);
+
+      &:not(:has([data-slot="text-field-action"])) {
+        padding-inline-end: var(--cui-text-field-inset);
+      }
+
+      /* A box under 44px answers a 44px press on its rim, which focuses the input. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: min(0px, calc((100% - 44px) / 2));
+        inset-inline: 0;
+      }
+
+      /* --cui-text-field-edge-image: a gradient ring over the edge. */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: calc(var(--_tf-edge) * -1);
+        padding: var(--_tf-edge);
+        border-radius: inherit;
+        corner-shape: inherit;
+        background: var(--cui-text-field-edge-image, none) border-box;
+        mask:
+          linear-gradient(currentColor 0 0) content-box exclude,
+          linear-gradient(currentColor 0 0);
+        pointer-events: none;
+      }
+
+      &:has([data-slot="text-field-input"]:focus-visible) {
+        outline: 2px solid var(--ec-ring);
+        outline-offset: 2px;
+      }
+
+      &:has([data-slot="text-field-input"][aria-invalid="true"]) {
+        border-color: var(--ec-savings-ink, var(--ec-savings-fg));
+      }
+
+      &:has([data-slot="text-field-input"]:disabled) {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+
+    [data-slot="text-field-input"] {
+      position: relative;
+      flex: 1 1 0;
+      min-inline-size: 0;
+      block-size: var(--_tf-input);
+      margin-block: calc(var(--cui-text-field-padding) * -1);
+      margin-inline: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: var(--cui-weight-normal) var(--cui-text-field-font-size, max(16px, var(--ec-text-sm))) / var(--cui-space-6)
+        var(--cui-text-field-font-family, var(--ec-font-body));
+      letter-spacing: var(--cui-text-field-letter-spacing, normal);
+      text-transform: var(--cui-text-field-text-transform, none);
+      text-overflow: ellipsis;
+
+      /* iOS zooms into an input under 16px: there it keeps 16px. */
+      @supports (-webkit-touch-callout: none) {
+        font-size: max(16px, var(--cui-text-field-font-size, var(--ec-text-sm)));
+      }
+
+      &::placeholder {
+        color: var(--cui-text-field-placeholder, var(--ec-ink-muted));
+        opacity: 1;
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+      &::-webkit-search-cancel-button {
+        appearance: none;
+      }
+    }
+
+    [data-slot="text-field-icon"] {
+      position: relative;
+      display: inline-flex;
+      flex: none;
+      color: var(--cui-text-field-icon-color, var(--ec-ink-muted));
+
+      & > svg {
+        inline-size: var(--cui-text-field-icon-size);
+        block-size: var(--cui-text-field-icon-size);
+      }
+    }
+
+    [data-slot="text-field-action"] {
+      position: relative;
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cui-space-1-5);
+      min-inline-size: var(--_tf-action);
+      block-size: var(--_tf-action);
+      padding-inline: var(--cui-space-3);
+      border: 0;
+      border-radius: max(0px, calc(var(--cui-text-field-radius, var(--ec-radius-input)) - var(--cui-text-field-padding)));
+      corner-shape: var(--cui-corner-shape);
+      font: var(--ec-cta-weight, var(--cui-weight-semibold)) var(--ec-text-sm) / var(--cui-space-5) var(--ec-font-control, var(--ec-font-ui, var(--ec-font-display)));
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color var(--ec-duration-fast) var(--ec-ease-out);
+
+      /* 44px press area; the drawn action keeps its size. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: min(0px, calc((100% - 44px) / 2));
+        inset-inline: min(0px, calc((100% - 44px) / 2));
+      }
+
+      &:has(> svg:only-child) {
+        padding-inline: 0;
+      }
+
+      & > svg {
+        inline-size: var(--cui-text-field-icon-size);
+        block-size: var(--cui-text-field-icon-size);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ec-ring);
+        outline-offset: 2px;
+      }
+
+      &[data-variant="solid"] {
+        background: var(--ec-cta-fill, var(--ec-cta-bg));
+        color: var(--ec-cta-fg);
+
+        @media (hover: hover) {
+          &:hover {
+            background: var(--ec-cta-fill-hover, var(--ec-cta-hover));
+          }
+        }
+      }
+
+      &[data-variant="ghost"] {
+        background: transparent;
+        color: var(--ec-ink);
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+
+    [data-slot="text-field-description"] {
+      margin: 0;
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      line-height: var(--cui-space-4);
+    }
+
+    [data-slot="text-field-error"] {
+      margin: 0;
+      color: var(--ec-savings-ink, var(--ec-savings-fg));
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-semibold);
+      line-height: var(--cui-space-4);
+    }
+
+    [data-slot="text-field"][data-tone="inverse"] [data-slot="text-field-error"] {
+      color: var(--ec-ink);
+    }
+
+    /* On a dark band the solid action takes Button's inverse pair. */
+    [data-slot="text-field"][data-tone="inverse"] [data-slot="text-field-action"][data-variant="solid"] {
+      background: var(--ec-cta-alt-bg, var(--ec-on-dark));
+      color: var(--ec-cta-alt-fg, var(--ec-dark-surface));
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ec-cta-alt-hover, color-mix(in oklab, var(--ec-cta-alt-bg, var(--ec-on-dark)) 88%, var(--ec-cta-alt-fg, var(--ec-dark-surface))));
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "template-brand-showdown-01",
+  "slug": "brand-showdown-01",
+  "type": "comparison",
+  "title": "Head-to-Head Brand Comparison Showdown Page",
+  "description": "High-intent US D2C comparison showdown page with studio product trio photography, quick-verdict hero, interactive Top-3 ranked scorecard with category tabs, responsive side-by-side comparison matrix (table on desktop, stacked cards on mobile), ingredient & cost-per-serving ledger, clinical proof peak band, canonical TierSelector offer close, and 60-day guarantee.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "promo-bar-01",
+    "clinical-stats-01",
+    "risk-reversal-01",
+    "sticky-mobile-cta-01"
+  ],
+  "storequantBenchmark": {
+    "archetype": "Brand Comparison Showdown",
+    "observedActiveAdsBand": "1,400+ high-intent search & social retargeting ads",
+    "primaryTraffic": "Comparison Search, Competitor Conquest & Middle-of-Funnel Retargeting",
+    "conversionPattern": "Verdict hero with studio product lineup -> Ranked 3-brand scorecard -> Full feature & cost matrix -> Active milligram breakdown -> Direct TierSelector close"
+  },
+  "addedAt": "2026-12-06"
+}

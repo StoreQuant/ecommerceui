@@ -1,0 +1,15 @@
+{
+  "id": "section-sticky-mobile-cta-01",
+  "slug": "sticky-mobile-cta-01",
+  "role": "cta",
+  "title": "Sticky Mobile & Desktop Conversion CTA Bar",
+  "description": "High-converting bottom dock bar displaying active bundle price, compare-at strike price, savings pill, star rating, and primary CTA with sticky, fixed, or inline preview modes.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 66740,
+    "topVerticals": ["Supplements", "Skincare", "Advertorials", "Listicles"],
+    "avgConversionRole": "Persistent scroll-depth conversion capture on mobile WebViews"
+  },
+  "addedAt": "2026-12-06"
+}

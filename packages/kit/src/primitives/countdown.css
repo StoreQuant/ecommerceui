@@ -1,0 +1,298 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="countdown"] {
+      /* Shared with selector.css, offer-card.css, promo-bar.css. */
+      --_cui-countdown-figure: currentColor;
+      --_cui-countdown-caption: var(--ec-ink-muted);
+      --_cui-countdown-separator: var(--ec-ink-muted);
+      --_cui-countdown-tile: var(--cui-countdown-tile, color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg)));
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--cui-space-1) var(--cui-space-2);
+      max-inline-size: 100%;
+      color: var(--ec-ink);
+      font: var(--cui-weight-medium) var(--ec-text-sm) / calc(1em + var(--cui-space-1-5)) var(--ec-font-body);
+      text-align: center;
+
+      &[data-tone="urgency"] {
+        --_cui-countdown-figure: var(--ec-urgent-fg);
+        --_cui-countdown-tile: var(--ec-urgent-bg);
+      }
+
+      &[data-layout="inline"]:has(> [data-slot="countdown-time"]) {
+        gap: 0 var(--cui-space-1);
+      }
+
+      &[data-layout="stacked"] {
+        flex-direction: column;
+        gap: var(--cui-space-3);
+
+        &[data-expired] {
+          display: inline-grid;
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+        }
+      }
+
+      & [data-held] {
+        visibility: hidden;
+      }
+
+      &[data-layout="inline"]:not([data-expired]):has(> [data-slot="countdown-time"]):has(> [data-slot="countdown-expired"][data-extendable]) {
+        margin-block: calc((var(--ec-space-unit) * 11 - 1lh) / 2);
+      }
+
+      &:focus-visible {
+        border-radius: var(--ec-radius-sm);
+      }
+    }
+
+    [data-slot="countdown"][data-tone="inherit"],
+    :is([data-slot="selector-card-header"], [data-slot="selector-card-footer"]):is([data-variant="solid"], [data-variant="accent"]) [data-slot="countdown"]:not([data-tone="urgency"]) {
+      --_cui-countdown-figure: currentColor;
+      --_cui-countdown-caption: currentColor;
+      --_cui-countdown-separator: currentColor;
+      --_cui-countdown-tile: color-mix(in oklab, currentColor 14%, transparent);
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    [data-slot="countdown"][data-layout="stacked"][data-expired] {
+      & > :nth-child(1 of :not([data-slot="countdown-expired"])) {
+        grid-area: 1 / 1;
+      }
+
+      & > :nth-child(2 of :not([data-slot="countdown-expired"])) {
+        grid-area: 2 / 1;
+      }
+
+      & > [data-slot="countdown-expired"] {
+        grid-area: 1 / 1;
+        align-self: center;
+      }
+
+      &:has(> :nth-child(2 of :not([data-slot="countdown-expired"]))) > [data-slot="countdown-expired"] {
+        grid-row-end: span 2;
+      }
+    }
+
+    [data-slot="countdown-label"] {
+      min-inline-size: 0;
+    }
+
+    [data-slot="countdown-time"] {
+      color: var(--_cui-countdown-figure);
+      font-weight: var(--ec-weight-display);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+
+      &[data-pending] {
+        font-variant-numeric: normal;
+      }
+    }
+
+    /* Clock */
+    [data-slot="countdown-clock"] {
+      --_cd-value: var(--cui-text-xl);
+      --_cd-cell: var(--cui-countdown-cell-md);
+      --_cd-tile-size: var(--cui-countdown-tile-size-md);
+      --_cd-caption-gap: var(--cui-space-1);
+      display: inline-flex;
+      align-items: baseline;
+      max-inline-size: 100%;
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+
+      &[data-size="sm"] {
+        --_cd-value: var(--ec-text-body);
+        --_cd-cell: var(--cui-countdown-cell-sm);
+        --_cd-tile-size: var(--cui-countdown-tile-size-sm);
+      }
+
+      &[data-size="lg"] {
+        --_cd-value: var(--cui-text-3xl);
+        --_cd-cell: var(--cui-countdown-cell-lg);
+        --_cd-tile-size: var(--cui-countdown-tile-size-lg);
+      }
+
+      &[data-separator="none"] {
+        column-gap: var(--cui-space-2);
+      }
+
+      & [data-slot="countdown-separator"] {
+        flex: none;
+        color: var(--_cui-countdown-separator);
+        font-size: var(--_cd-value);
+        font-weight: var(--cui-countdown-value-weight, var(--ec-weight-display));
+        line-height: var(--cui-leading-none);
+        translate: 0 calc((1ex - 1cap) / 2);
+      }
+
+      &[data-pending] [data-slot="countdown-value"] {
+        translate: 0 calc((1ex - 1cap) / 2);
+      }
+
+      /* Boxed */
+      &[data-variant="boxed"] {
+        --_cd-caption-gap: var(--cui-space-0-5);
+
+        & [data-slot="countdown-separator"] {
+          margin-inline: var(--cui-space-1);
+        }
+
+        & [data-slot="countdown-unit"] {
+          --_cd-unit-size: var(--_cd-tile-size);
+          --_cd-unit-inset: var(--cui-space-1-5);
+          min-block-size: var(--_cd-tile-size);
+          padding-block: var(--cui-space-1);
+          border-radius: var(--ec-radius-input);
+          corner-shape: var(--cui-corner-shape);
+          background: var(--ec-countdown-tile-bg, var(--_cui-countdown-tile));
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-figure));
+        }
+
+        /* A brand's tile pair paints every boxed clock, whatever its tone. */
+        & [data-slot="countdown-value"] {
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-figure));
+        }
+
+        & [data-slot="countdown-unit-label"] {
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-caption));
+        }
+      }
+
+      /* Caption below: the tile holds the figure alone, the caption sits under it on the ground. */
+      &[data-variant="boxed"][data-caption="below"] {
+        --_cd-caption-gap: var(--cui-space-1);
+
+        & [data-slot="countdown-unit"] {
+          --_cd-unit-inset: 0px;
+          min-block-size: 0;
+          padding-block: 0;
+          background: none;
+          color: inherit;
+        }
+
+        & [data-slot="countdown-value"] {
+          display: grid;
+          place-items: center;
+          min-inline-size: var(--_cd-tile-size);
+          min-block-size: var(--_cd-tile-size);
+          padding-inline: var(--cui-space-1-5);
+          border-radius: var(--ec-radius-input);
+          corner-shape: var(--cui-corner-shape);
+          background: var(--ec-countdown-tile-bg, var(--_cui-countdown-tile));
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-figure));
+        }
+
+        & [data-slot="countdown-unit-label"] {
+          color: var(--_cui-countdown-caption);
+        }
+
+        /* tile="fit": the tile follows the figure, padded round it. */
+        &[data-tile="fit"] [data-slot="countdown-value"] {
+          min-inline-size: 0;
+          min-block-size: 0;
+          padding: var(--cui-countdown-tile-padding);
+        }
+      }
+
+      /* Panel: one tile behind every unit */
+      &[data-variant="panel"] {
+        padding: var(--cui-countdown-panel-padding);
+        border: var(--cui-countdown-panel-border, none);
+        border-radius: var(--cui-countdown-panel-radius, var(--ec-radius-input));
+        corner-shape: var(--cui-corner-shape);
+        background: var(--ec-countdown-tile-bg, var(--_cui-countdown-tile));
+        color: var(--ec-countdown-tile-fg, var(--_cui-countdown-figure));
+
+        & :is([data-slot="countdown-value"], [data-slot="countdown-separator"]) {
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-figure));
+        }
+
+        & [data-slot="countdown-unit-label"] {
+          color: var(--ec-countdown-tile-fg, var(--_cui-countdown-caption));
+        }
+      }
+    }
+
+    [data-slot="countdown-clock-group"] {
+      display: contents;
+    }
+
+    [data-slot="countdown-unit"] {
+      --_cd-unit-size: var(--_cd-cell);
+      --_cd-unit-inset: 0px;
+      display: grid;
+      grid-template-columns:
+        minmax(0, var(--_cd-unit-inset))
+        minmax(min-content, calc(var(--_cd-unit-size) - 2 * var(--_cd-unit-inset)))
+        minmax(0, var(--_cd-unit-inset));
+      align-content: center;
+      justify-content: center;
+      justify-items: center;
+      row-gap: var(--_cd-caption-gap);
+    }
+
+    [data-slot="countdown-value"],
+    [data-slot="countdown-unit-label"] {
+      grid-column: 2;
+    }
+
+    [data-slot="countdown-value"] {
+      color: var(--_cui-countdown-figure);
+      font-size: var(--_cd-value);
+      font-weight: var(--cui-countdown-value-weight, var(--ec-weight-display));
+      line-height: var(--cui-leading-none);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-slot="countdown-unit-label"] {
+      color: var(--_cui-countdown-caption);
+      font: var(--cui-weight-semibold) var(--cui-text-2xs) / var(--cui-leading-none) var(--ec-font-body);
+      letter-spacing: var(--ec-tracking-caps);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @supports (text-box: trim-both cap alphabetic) {
+      [data-slot="countdown-clock"] {
+        --_cd-caption-gap: var(--cui-space-2);
+
+        &[data-variant="boxed"] {
+          --_cd-caption-gap: var(--cui-space-1-5);
+        }
+      }
+
+      [data-slot="countdown-value"],
+      [data-slot="countdown-unit-label"],
+      [data-slot="countdown-clock"] [data-slot="countdown-separator"] {
+        text-box: trim-both cap alphabetic;
+      }
+    }
+
+    /* Expired */
+    [data-slot="countdown-expired"] {
+      &:not([data-active]) {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        overflow: hidden;
+      }
+
+      &[data-active] {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--cui-space-2) var(--cui-space-3);
+        font-weight: var(--cui-weight-semibold);
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#C83717",
+    "accent": "#9A3412",
+    "surface": "#FFFDF9",
+    "ink": "#1F1215",
+    "darkSurface": "#221015"
+  },
+  "typography": {
+    "fontDisplay": "\"Sofia Pro\", \"DM Sans\", system-ui, sans-serif",
+    "fontBody": "\"Inter\", \"DM Sans\", system-ui, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "typeScale": "default"
+  },
+  "geometry": {
+    "radius": 14,
+    "borderWidth": 2,
+    "shadowStyle": "subtle"
+  },
+  "density": "default",
+  "motion": "snappy",
+  "meta": {
+    "brandName": "SolPop",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "section-clinical-stats-01",
+  "slug": "clinical-stats-01",
+  "role": "results",
+  "title": "Clinical & Customer Outcome Stat Bars",
+  "description": "High-authority dark peak band (.ec-band-dark) and light variant showcasing verified clinical/consumer trial outcome percentages with tabular progress meters and study cohort metadata.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 31850,
+    "topVerticals": ["Supplements", "Skincare", "Hair Growth", "Sleep Tech"],
+    "avgConversionRole": "Clinical credibility peak band driving belief before offer close"
+  },
+  "addedAt": "2026-12-06"
+}

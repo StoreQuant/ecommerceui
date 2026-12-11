@@ -1,0 +1,39 @@
+{
+  "name": "@ecommerceui/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Flat 79-token OKLCH brand theme compiler, WCAG AA contrast guard, Tailwind v4 bridge, .ec-* role classes, Shadow DOM compiler, and 6 DTC presets.",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./compiler": {
+      "types": "./src/compiler.ts",
+      "import": "./dist/compiler.js",
+      "default": "./dist/compiler.js"
+    },
+    "./presets": {
+      "types": "./src/presets.ts",
+      "import": "./dist/presets.js",
+      "default": "./dist/presets.js"
+    },
+    "./css/tokens.css": "./dist/tokens.css",
+    "./css/roles.css": "./dist/roles.css",
+    "./css/tailwind-theme.css": "./dist/tailwind-theme.css",
+    "./css/shadow.css": "./dist/shadow.css",
+    "./css/themes/*.css": "./dist/themes/*.css",
+    "./themes.json": "./dist/themes.json",
+    "./known-tokens.json": "./dist/known-tokens.json",
+    "./brand.schema.json": "./dist/brand.schema.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  }
+}

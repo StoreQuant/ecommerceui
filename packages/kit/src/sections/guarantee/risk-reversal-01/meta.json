@@ -1,0 +1,15 @@
+{
+  "id": "section-risk-reversal-01",
+  "slug": "risk-reversal-01",
+  "role": "guarantee",
+  "title": "60-Day Money-Back Guarantee Risk-Reversal Band",
+  "description": "High-trust guarantee callout featuring a custom vector seal badge, zero-hassle empty-jar refund promise, 3-step assurance strip, and direct-response CTA.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 58110,
+    "topVerticals": ["Supplements", "Skincare", "Direct-to-Consumer Bundles"],
+    "avgConversionRole": "Late-funnel purchase anxiety & risk elimination"
+  },
+  "addedAt": "2026-12-06"
+}

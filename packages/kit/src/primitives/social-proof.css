@@ -1,0 +1,77 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="social-proof"] {
+      display: flex;
+      align-items: center;
+      gap: var(--cui-space-2) var(--cui-space-3);
+      min-inline-size: 0;
+      color: var(--ec-ink-muted);
+      font: var(--cui-weight-normal) var(--ec-text-sm) / var(--cui-space-5) var(--ec-font-body);
+      text-align: start;
+
+      &[data-align="center"] {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+
+        & > [data-slot="social-proof-content"] {
+          flex: 0 0 100%;
+          justify-items: center;
+        }
+      }
+    }
+
+    [data-slot="social-proof-avatars"] {
+      display: flex;
+      flex: none;
+    }
+
+    [data-slot="social-proof-avatar"] {
+      position: relative;
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: var(--cui-social-proof-avatar-size);
+      block-size: var(--cui-social-proof-avatar-size);
+      overflow: hidden;
+      border-radius: var(--cui-radius-full);
+      background: var(--cui-social-proof-avatar-background, color-mix(in oklab, var(--ec-ink) 10%, var(--ec-bg)));
+      box-shadow: 0 0 0 var(--ec-border-width) var(--cui-social-proof-ring, var(--ec-bg));
+      color: var(--cui-social-proof-avatar-foreground, var(--ec-ink));
+      font: var(--cui-weight-semibold) var(--cui-text-2xs) / var(--cui-leading-none) var(--ec-font-body);
+      text-transform: uppercase;
+
+      & + [data-slot="social-proof-avatar"] {
+        margin-inline-start: calc(var(--cui-social-proof-overlap) * -1);
+      }
+
+      & > :is(img, svg),
+      & > picture > img {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    [data-slot="social-proof-content"] {
+      display: grid;
+      gap: var(--cui-space-1);
+      min-inline-size: 0;
+    }
+
+    [data-slot="social-proof-text"] {
+      min-inline-size: 0;
+      text-wrap: balance;
+
+      & :is(strong, b) {
+        color: var(--ec-ink);
+        font-weight: var(--cui-weight-semibold);
+      }
+    }
+  }
+}

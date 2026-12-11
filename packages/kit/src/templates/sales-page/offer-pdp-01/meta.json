@@ -1,0 +1,27 @@
+{
+  "id": "template-offer-pdp-01",
+  "slug": "offer-pdp-01",
+  "type": "sales-page",
+  "title": "High-Volume Direct-Response Offer PDP",
+  "description": "Full direct-response sales page modeled on top-spending paid-social offer PDPs: urgency promo bar, interactive 3-pack + Subscribe & Save buy box with free gift progress, press logos, dark clinical stats band, ingredient breakdown, Us vs. Them comparison, verified review wall, 60-day guarantee, objection FAQ, and live-synced sticky CTA.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "promo-bar-01",
+    "offer-hero-01",
+    "clinical-stats-01",
+    "benefit-checklist-01",
+    "ingredient-grid-01",
+    "us-vs-them-01",
+    "ugc-proof-wall-01",
+    "risk-reversal-01",
+    "dr-faq-01",
+    "sticky-mobile-cta-01"
+  ],
+  "storequantBenchmark": {
+    "archetype": "High-Ad-Volume Offer PDP",
+    "observedActiveAdsBand": "2,400+ concurrent paid ads",
+    "primaryTraffic": "Meta / TikTok Cold & Retargeting",
+    "conversionPattern": "Bundle AOV anchoring + Free Gift progress + Clinical dark peak band"
+  },
+  "addedAt": "2026-12-06"
+}

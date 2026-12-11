@@ -1,0 +1,90 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="before-after"] {
+      position: relative;
+      display: block;
+      inline-size: 100%;
+      overflow: hidden;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-card);
+      background: var(--ec-surface);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    [data-slot="before-after-after"],
+    [data-slot="before-after-before"] {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    [data-slot="before-after-clip"] {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--_ec-split, 50%)) 0 0);
+      pointer-events: none;
+    }
+
+    [data-slot="before-after-tag"] {
+      position: absolute;
+      inset-block-start: var(--cui-space-3);
+      padding-block: var(--cui-space-1);
+      padding-inline: var(--cui-space-2-5);
+      border-radius: var(--ec-radius-badge);
+      background: var(--ec-dark-surface);
+      color: var(--ec-on-dark);
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-semibold);
+      letter-spacing: var(--cui-tracking-wide);
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      pointer-events: none;
+
+      &[data-side="before"] {
+        inset-inline-start: var(--cui-space-3);
+      }
+
+      &[data-side="after"] {
+        inset-inline-end: var(--cui-space-3);
+      }
+    }
+
+    [data-slot="before-after-handle"] {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--_ec-split, 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 2px;
+      background: var(--ec-bg);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--ec-ink) 18%, transparent);
+      transform: translateX(-50%);
+    }
+
+    [data-slot="before-after-knob"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 36px;
+      block-size: 36px;
+      border: var(--ec-border-width) solid var(--ec-border-strong);
+      border-radius: 9999px;
+      background: var(--ec-bg);
+      box-shadow: var(--ec-shadow-md);
+      color: var(--ec-ink);
+
+      & svg {
+        inline-size: 16px;
+        block-size: 16px;
+      }
+    }
+  }
+}

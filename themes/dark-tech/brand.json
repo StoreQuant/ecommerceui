@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#EDEDED",
+    "accent": "#94A3B8",
+    "surface": "#0E0F12",
+    "ink": "#F4F4F5",
+    "darkSurface": "#07080A"
+  },
+  "typography": {
+    "fontDisplay": "\"Sofia Pro\", \"Inter\", system-ui, sans-serif",
+    "fontBody": "\"Inter\", system-ui, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "typeScale": "compact"
+  },
+  "geometry": {
+    "radius": 8,
+    "borderWidth": 2,
+    "shadowStyle": "none"
+  },
+  "density": "default",
+  "motion": "snappy",
+  "meta": {
+    "brandName": "Kinetix",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

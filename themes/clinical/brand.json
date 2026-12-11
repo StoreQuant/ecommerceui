@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#141414",
+    "accent": "#1D4ED8",
+    "surface": "#FFFFFF",
+    "ink": "#141414",
+    "darkSurface": "#111111"
+  },
+  "typography": {
+    "fontDisplay": "\"Sofia Pro\", \"Inter\", system-ui, sans-serif",
+    "fontBody": "\"Inter\", system-ui, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "typeScale": "default"
+  },
+  "geometry": {
+    "radius": 8,
+    "borderWidth": 2,
+    "shadowStyle": "subtle"
+  },
+  "density": "default",
+  "motion": "snappy",
+  "meta": {
+    "brandName": "Verve Labs",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

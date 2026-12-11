@@ -1,0 +1,25 @@
+{
+  "id": "template-coffee-ritual-listicle-03",
+  "slug": "coffee-ritual-listicle-03",
+  "type": "listicle",
+  "title": "7-Reason Coffee Concentrate Listicle + Live Savings Calculator",
+  "description": "High-converting functional coffee presell listicle modeled on proven US D2C concentrate funnels: slim seasonal countdown bar, editorial headline and author byline, interactive monthly coffee spend savings calculator with Intl.NumberFormat localization, 7 numbered editorial proof rows with ratio-locked square and 4:3 media frames, flavor-selectable PackSizeGrid offer box (1/3/6-bottle packs), 30-day taste guarantee, and live-synced StickyBuyBar.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [
+    "promo-bar-01",
+    "risk-reversal-01"
+  ],
+  "selectorsUsed": [
+    "pack-size-grid",
+    "variant-swatch",
+    "countdown",
+    "sticky-buy-bar"
+  ],
+  "storequantBenchmark": {
+    "archetype": "Functional Beverage Calculator Listicle",
+    "observedActiveAdsBand": "3,200+ concurrent paid ads",
+    "primaryTraffic": "Meta Reels & TikTok Cold Acquisition",
+    "conversionPattern": "Cost-per-cup savings calculator -> 7 numbered proof rows -> visual 3-pack PackSizeGrid + flavor swatches"
+  },
+  "addedAt": "2026-12-06"
+}

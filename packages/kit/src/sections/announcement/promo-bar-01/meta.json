@@ -1,0 +1,15 @@
+{
+  "id": "section-promo-bar-01",
+  "slug": "promo-bar-01",
+  "role": "announcement",
+  "title": "Urgency Promo Bar with Countdown & Code Pill",
+  "description": "High-converting direct-response announcement bar featuring a live tabular-numeral countdown badge, one-click copyable offer code pill, and mobile-safe wrapping.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 48920,
+    "topVerticals": ["Supplements", "Skincare", "Functional Beverage"],
+    "avgConversionRole": "Top-of-funnel offer anchoring & urgency framing"
+  },
+  "addedAt": "2026-12-06"
+}

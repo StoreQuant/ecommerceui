@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+playwright-report/
+test-results/
+# registry JSON that pnpm build copies next to the placeholders
+apps/web/public/r/
+apps/web/public/registry.json

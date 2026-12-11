@@ -1,0 +1,548 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="carousel"] {
+      container: ec-carousel / inline-size;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      /* Rows only: a root laid out in columns sets its own gap. */
+      row-gap: var(--cui-space-3);
+      min-inline-size: 0;
+
+      &[data-align="center"] {
+        & [data-slot="carousel-slide"] {
+          scroll-snap-align: center;
+        }
+
+        &:not([data-loop="infinite"]) [data-slot="carousel-track"]::before,
+        &:not([data-loop="infinite"]) [data-slot="carousel-track"]::after {
+          content: "";
+          flex: 0 0 max(0px, calc((100% - var(--_car-slide)) / 2 - var(--_gap)));
+        }
+      }
+
+      &[data-scrollable="false"] :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-dots"], [data-slot="carousel-counter"]) {
+        display: none;
+      }
+    }
+
+    [data-slot="carousel-viewport"] {
+      position: relative;
+      min-inline-size: 0;
+    }
+
+    [data-slot="carousel-track"] {
+      /* --_gap is read by carousel.tsx slide width calculations. */
+      --_gap: var(--cui-carousel-gap);
+      --_car-slide: var(--cui-carousel-slide, 100%);
+      --_car-inset: var(--cui-carousel-inset, 0px);
+      position: relative;
+      display: flex;
+      gap: var(--_gap);
+      /* Bleed: room around the slides for shadows and badges the row would clip, given back by the margin. */
+      margin-block: calc(var(--cui-carousel-bleed) * -1);
+      margin-inline: calc(var(--cui-carousel-bleed-inline) * -1);
+      padding-block: var(--cui-carousel-bleed);
+      padding-inline: calc(var(--_car-inset) + var(--cui-carousel-bleed-inline));
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: calc(var(--_car-inset) + var(--cui-carousel-bleed-inline));
+      scrollbar-width: none;
+      border-radius: inherit;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
+      &[data-draggable] {
+        cursor: grab;
+
+        & :where(img) {
+          -webkit-user-drag: none;
+        }
+      }
+
+      &[data-dragging] {
+        scroll-snap-type: none;
+        cursor: grabbing;
+        user-select: none;
+      }
+
+      @container ec-carousel (inline-size >= 48rem) {
+        --_gap: var(--cui-carousel-gap-md, var(--cui-carousel-gap));
+        --_car-slide: var(--cui-carousel-slide-md, var(--cui-carousel-slide, 100%));
+      }
+
+      @container ec-carousel (inline-size >= 64rem) {
+        --_gap: var(--cui-carousel-gap-lg, var(--cui-carousel-gap-md, var(--cui-carousel-gap)));
+        --_car-slide: var(--cui-carousel-slide-lg, var(--cui-carousel-slide-md, var(--cui-carousel-slide, 100%)));
+      }
+    }
+
+    /* Viewport basis: md and lg are the screen's width, not the carousel's. */
+    [data-slot="carousel"]:is([data-grid-basis="viewport"], [data-slides-basis="viewport"]) [data-slot="carousel-track"] {
+      --_gap: var(--cui-carousel-gap);
+      --_car-slide: var(--cui-carousel-slide, 100%);
+
+      @media (width >= 48rem) {
+        --_gap: var(--cui-carousel-gap-md, var(--cui-carousel-gap));
+        --_car-slide: var(--cui-carousel-slide-md, var(--cui-carousel-slide, 100%));
+      }
+
+      @media (width >= 64rem) {
+        --_gap: var(--cui-carousel-gap-lg, var(--cui-carousel-gap-md, var(--cui-carousel-gap)));
+        --_car-slide: var(--cui-carousel-slide-lg, var(--cui-carousel-slide-md, var(--cui-carousel-slide, 100%)));
+      }
+    }
+
+    [data-slot="carousel-slide"] {
+      position: relative;
+      flex: 0 0 var(--_car-slide);
+      min-inline-size: 0;
+      scroll-snap-align: start;
+      transition: scale var(--ec-duration-base) var(--ec-ease-out);
+
+      &:not([data-current]) {
+        scale: var(--cui-carousel-inactive-scale, none);
+      }
+
+      &[data-active] {
+        flex-basis: var(--cui-carousel-active-slide, var(--_car-slide));
+      }
+    }
+
+    /* Controls */
+    :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-play"]) {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: var(--cui-carousel-control-size);
+      block-size: var(--cui-carousel-control-size);
+      padding: 0;
+      border: var(--ec-border-width) solid var(--cui-carousel-control-border, var(--ec-border));
+      border-radius: var(--cui-radius-full);
+      background: var(--cui-carousel-control, color-mix(in oklab, var(--ec-bg) 92%, transparent));
+      color: var(--cui-carousel-control-fg, var(--ec-ink));
+      transition:
+        opacity var(--ec-duration-fast) var(--ec-ease-out),
+        background-color var(--ec-duration-fast) var(--ec-ease-out),
+        border-color var(--ec-duration-fast) var(--ec-ease-out);
+
+      & svg {
+        inline-size: 16px;
+        block-size: 16px;
+      }
+
+      /* 44px tap area; the drawn control keeps its size. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: min(0px, calc((100% - max(44px, var(--ec-space-unit) * 11)) / 2));
+      }
+
+      @media (hover: hover) {
+        &:not([aria-disabled="true"]):hover {
+          border-color: var(--ec-border-strong);
+          background: var(--ec-bg);
+        }
+      }
+    }
+
+    :is([data-slot="carousel-previous"], [data-slot="carousel-next"]) {
+      &:dir(rtl) svg {
+        transform: scaleX(-1);
+      }
+
+      &[aria-disabled="true"] {
+        cursor: default;
+        opacity: 0.4;
+      }
+
+      &[data-placement="overlay"] {
+        position: absolute;
+        inset-block-start: 50%;
+        z-index: 1;
+        box-shadow: var(--ec-shadow-sm);
+        translate: 0 -50%;
+
+        &[aria-disabled="true"]:not(:focus-visible) {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      &:is([data-look="ring"], [data-look="plain"]) {
+        background: transparent;
+        box-shadow: none;
+      }
+
+      &[data-look="ring"] {
+        border-color: var(--cui-carousel-control-border, currentColor);
+      }
+
+      &[data-look="plain"] {
+        border-color: transparent;
+      }
+
+      @media (hover: hover) {
+        &[data-look="ring"]:not([aria-disabled="true"]):hover {
+          border-color: var(--cui-carousel-control-border, currentColor);
+          background: color-mix(in oklab, currentColor 8%, transparent);
+        }
+
+        &[data-look="plain"]:not([aria-disabled="true"]):hover {
+          border-color: transparent;
+          background: color-mix(in oklab, currentColor 8%, transparent);
+        }
+      }
+    }
+
+    [data-slot="carousel-previous"][data-placement="overlay"] {
+      inset-inline-start: var(--cui-carousel-control-inset);
+    }
+
+    [data-slot="carousel-next"][data-placement="overlay"] {
+      inset-inline-end: var(--cui-carousel-control-inset);
+    }
+
+    [data-slot="carousel-dots"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 24px;
+
+      &[data-align="start"] {
+        justify-content: flex-start;
+
+        & [data-slot="carousel-dot"] {
+          justify-content: flex-start;
+        }
+      }
+
+      &[data-placement="overlay"] {
+        inset-inline: 0;
+        inline-size: fit-content;
+        margin-inline: auto;
+        padding-inline: var(--cui-space-1);
+        border-radius: var(--cui-radius-full);
+        background: var(--cui-carousel-control, color-mix(in oklab, var(--ec-bg) 92%, transparent));
+
+        &:empty {
+          display: none;
+        }
+
+        &[data-align="start"] {
+          inset-inline: var(--cui-carousel-control-inset) auto;
+          margin-inline: 0;
+        }
+      }
+    }
+
+    [data-slot="carousel-dot"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 24px;
+      block-size: 24px;
+      padding: 0;
+      border: 0;
+      background: none;
+      transition: inline-size var(--ec-duration-base) var(--cui-ease-in-out);
+
+      /* The current dot's box grows by what its pill gains, so every gap between pills stays the same. */
+      &[aria-current="true"] {
+        inline-size: calc(24px + var(--cui-carousel-dot-active-width, var(--cui-carousel-dot-active-size, calc(var(--cui-carousel-dot-size) * 2.5))) - var(--cui-carousel-dot-size));
+      }
+
+      &::before {
+        content: "";
+        inline-size: var(--cui-carousel-dot-size);
+        block-size: var(--cui-carousel-dot-size);
+        border-radius: var(--cui-carousel-dot-radius, var(--cui-radius-full));
+        background: var(--ec-border-strong);
+        transition:
+          inline-size var(--ec-duration-base) var(--cui-ease-in-out),
+          block-size var(--ec-duration-base) var(--cui-ease-in-out),
+          background-color var(--ec-duration-base) var(--cui-ease-in-out);
+      }
+
+      &[aria-current="true"]::before {
+        inline-size: var(--cui-carousel-dot-active-width, var(--cui-carousel-dot-active-size, calc(var(--cui-carousel-dot-size) * 2.5)));
+        block-size: var(--cui-carousel-dot-active-size, var(--cui-carousel-dot-size));
+        background: var(--ec-ink);
+      }
+    }
+
+    [data-slot="carousel-counter"] {
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-medium);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+
+      &:empty {
+        display: none;
+      }
+
+      &[data-placement="overlay"] {
+        inset-inline-end: var(--cui-carousel-control-inset);
+        padding: var(--cui-space-1) var(--cui-space-2-5);
+        border-radius: var(--cui-radius-full);
+        background: var(--cui-carousel-control, color-mix(in oklab, var(--ec-bg) 92%, transparent));
+        color: var(--ec-ink);
+      }
+    }
+
+    [data-slot="carousel-progress"] {
+      display: flex;
+      gap: var(--cui-space-1);
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    [data-slot="carousel-progress-segment"] {
+      flex: 1 1 0;
+      block-size: var(--cui-carousel-progress-height);
+      border-radius: var(--cui-radius-full);
+      background: var(--cui-carousel-progress-track, var(--ec-border));
+      transition: background-color var(--ec-duration-base) var(--cui-ease-in-out);
+
+      &[data-filled] {
+        background: var(--cui-carousel-progress-fill, var(--ec-ink));
+      }
+    }
+
+    :is([data-slot="carousel-dots"], [data-slot="carousel-counter"], [data-slot="carousel-play"])[data-placement="overlay"] {
+      position: absolute;
+      inset-block-end: var(--cui-carousel-control-inset);
+      z-index: 1;
+    }
+
+    [data-slot="carousel-play"][data-placement="overlay"] {
+      inset-inline-start: var(--cui-carousel-control-inset);
+      inline-size: 32px;
+      block-size: 32px;
+
+      & svg {
+        inline-size: 14px;
+        block-size: 14px;
+      }
+    }
+
+    /* Thumbnails */
+    [data-slot="carousel-thumbs"] {
+      --_car-thumbs: var(--cui-carousel-thumbs, 5);
+      --_car-thumb-bleed: var(--_cui-carousel-thumb-room, 0px);
+      display: flex;
+      gap: var(--cui-carousel-thumb-gap);
+      /* Room above and below thumbnails drawn under 44px: a press there reaches them. */
+      margin-block: calc(var(--_car-thumb-bleed) * -1);
+      padding-block: var(--_car-thumb-bleed);
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+        block-size: 0;
+        min-block-size: 100%;
+        margin-block: 0;
+        padding-block: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        & [data-slot="carousel-thumb"] {
+          flex: none;
+          inline-size: var(--cui-carousel-thumb-size, 100%);
+        }
+      }
+
+      @container ec-carousel (inline-size >= 48rem) {
+        --_car-thumbs: var(--cui-carousel-thumbs-md, var(--cui-carousel-thumbs, 5));
+      }
+
+      @container ec-carousel (inline-size >= 64rem) {
+        --_car-thumbs: var(--cui-carousel-thumbs-lg, var(--cui-carousel-thumbs-md, var(--cui-carousel-thumbs, 5)));
+      }
+    }
+
+    /* Viewport basis: the rail's count per width reads the screen's width. */
+    [data-slot="carousel"]:is([data-grid-basis="viewport"], [data-slides-basis="viewport"]) [data-slot="carousel-thumbs"] {
+      @media (width >= 48rem) {
+        --_car-thumbs: var(--cui-carousel-thumbs-md, var(--cui-carousel-thumbs, 5));
+      }
+
+      @media (width >= 64rem) {
+        --_car-thumbs: var(--cui-carousel-thumbs-lg, var(--cui-carousel-thumbs-md, var(--cui-carousel-thumbs, 5)));
+      }
+    }
+
+    [data-slot="carousel-thumb"] {
+      position: relative;
+      flex: 0 0 var(--cui-carousel-thumb-size, calc((100% - (var(--_car-thumbs) - 1) * var(--cui-carousel-thumb-gap)) / var(--_car-thumbs)));
+      aspect-ratio: var(--cui-carousel-thumb-ratio, 1);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--cui-carousel-thumb-radius, var(--cui-radius-image));
+      background: var(--ec-surface);
+
+      [data-slot="carousel-thumbs"][data-edge="none"] > & {
+        border: 0;
+      }
+
+      & > :where(img, picture, [data-slot="product-image"]) {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 var(--ec-selected-width, var(--cui-selected-width)) var(--ec-selected-border);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--ec-duration-fast) var(--ec-ease-out);
+      }
+
+      &[aria-current="true"]::after {
+        opacity: 1;
+      }
+
+      [data-slot="carousel-thumbs"][data-ring="none"] > &::after {
+        content: none;
+      }
+
+      &:not([aria-current="true"]) {
+        opacity: var(--cui-carousel-thumb-opacity, 1);
+      }
+
+      @media (hover: hover) {
+        &:not([aria-current="true"]):hover {
+          border-color: var(--ec-border-strong);
+          opacity: 1;
+        }
+      }
+    }
+
+    /* Grid from container width, or from viewport width with data-grid-basis="viewport" */
+    @container ec-carousel (inline-size >= 48rem) {
+      [data-slot="carousel"][data-grid-from="md"] {
+        & [data-slot="carousel-slide"][data-clone] {
+          display: none;
+        }
+
+        & [data-slot="carousel-slide"] {
+          flex-basis: var(--_car-slide);
+          scale: none;
+        }
+
+        & [data-slot="carousel-track"] {
+          flex-wrap: wrap;
+          overflow: visible;
+          margin-inline: 0;
+          padding-inline: 0;
+        }
+
+        & :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-dots"], [data-slot="carousel-counter"]) {
+          display: none;
+        }
+      }
+    }
+
+    @container ec-carousel (inline-size >= 64rem) {
+      [data-slot="carousel"][data-grid-from="lg"] {
+        & [data-slot="carousel-slide"][data-clone] {
+          display: none;
+        }
+
+        & [data-slot="carousel-slide"] {
+          flex-basis: var(--_car-slide);
+          scale: none;
+        }
+
+        & [data-slot="carousel-track"] {
+          flex-wrap: wrap;
+          overflow: visible;
+          margin-inline: 0;
+          padding-inline: 0;
+        }
+
+        & :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-dots"], [data-slot="carousel-counter"]) {
+          display: none;
+        }
+      }
+    }
+
+    @media (width >= 48rem) {
+      [data-slot="carousel"][data-grid-from="md"][data-grid-basis="viewport"] {
+        & [data-slot="carousel-slide"][data-clone] {
+          display: none;
+        }
+
+        & [data-slot="carousel-slide"] {
+          flex-basis: var(--_car-slide);
+          scale: none;
+        }
+
+        & [data-slot="carousel-track"] {
+          flex-wrap: wrap;
+          overflow: visible;
+          margin-inline: 0;
+          padding-inline: 0;
+        }
+
+        & :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-dots"], [data-slot="carousel-counter"]) {
+          display: none;
+        }
+      }
+    }
+
+    @media (width >= 64rem) {
+      [data-slot="carousel"][data-grid-from="lg"][data-grid-basis="viewport"] {
+        & [data-slot="carousel-slide"][data-clone] {
+          display: none;
+        }
+
+        & [data-slot="carousel-slide"] {
+          flex-basis: var(--_car-slide);
+          scale: none;
+        }
+
+        & [data-slot="carousel-track"] {
+          flex-wrap: wrap;
+          overflow: visible;
+          margin-inline: 0;
+          padding-inline: 0;
+        }
+
+        & :is([data-slot="carousel-previous"], [data-slot="carousel-next"], [data-slot="carousel-dots"], [data-slot="carousel-counter"]) {
+          display: none;
+        }
+      }
+    }
+  }
+}

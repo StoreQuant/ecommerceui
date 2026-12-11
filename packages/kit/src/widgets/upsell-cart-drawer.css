@@ -1,0 +1,67 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="upsell-cart-stack"] {
+      display: grid;
+      gap: var(--cui-space-4);
+      min-inline-size: 0;
+    }
+
+    [data-slot="upsell-cart-shipping-row"] {
+      display: flex;
+      align-items: center;
+      gap: var(--cui-space-2);
+    }
+
+    [data-slot="upsell-cart-milestones"] {
+      min-inline-size: 0;
+    }
+
+    [data-slot="upsell-cart-bumps"] {
+      display: grid;
+      gap: var(--cui-space-2-5);
+      padding: var(--cui-space-3);
+      border: max(1px, calc(var(--ec-border-width) / 2)) solid var(--ec-border);
+      border-radius: var(--ec-radius-card);
+      background: var(--ec-surface);
+    }
+
+    [data-slot="upsell-cart-bumps-heading"] {
+      color: var(--ec-ink-muted);
+      font-family: var(--ec-font-ui, var(--ec-font-display));
+      font-size: var(--ec-text-xs);
+      font-weight: var(--ec-weight-display);
+      letter-spacing: var(--cui-tracking-wide);
+      text-transform: uppercase;
+    }
+
+    [data-slot="upsell-cart-summary"] {
+      display: grid;
+      gap: var(--cui-space-2);
+      inline-size: 100%;
+    }
+
+    [data-slot="upsell-cart-row"] {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--cui-space-3);
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-sm);
+      font-variant-numeric: tabular-nums;
+
+      &[data-emphasis="positive"] {
+        color: var(--ec-positive-fg);
+        font-weight: var(--cui-weight-semibold);
+      }
+    }
+
+    [data-slot="upsell-cart-subtotal"] {
+      margin-block-end: var(--cui-space-1);
+      padding-block-start: var(--cui-space-2);
+      border-block-start: max(1px, calc(var(--ec-border-width) / 2)) solid var(--ec-border);
+    }
+  }
+}

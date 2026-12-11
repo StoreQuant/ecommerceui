@@ -1,0 +1,88 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@keyframes cui-product-image-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cui-product-image-out-covered {
+  0%,
+  75% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="product-image"] {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--cui-radius-image);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-surface);
+      color: var(--ec-ink-subtle);
+
+      &:is([data-state="empty"], [data-state="failed"]) [data-slot="product-image-placeholder"] {
+        opacity: 1;
+      }
+
+      &[data-state="revealed"] {
+        & [data-slot="product-image-img"] {
+          opacity: 1;
+          transition: opacity var(--cui-duration-slow) var(--ec-ease-out);
+        }
+
+        & [data-slot="product-image-previous"] {
+          animation-name: cui-product-image-out-covered;
+        }
+      }
+
+      &:not([data-state="loading"]) [data-slot="product-image-previous"] {
+        animation: cui-product-image-out var(--cui-duration-slow) var(--cui-ease-in-out) forwards;
+      }
+    }
+
+    [data-slot="product-image-placeholder"] {
+      inline-size: 36%;
+      min-inline-size: var(--cui-space-3-5);
+      max-inline-size: var(--cui-media-size);
+      block-size: auto;
+      aspect-ratio: 1;
+      opacity: 0;
+      transition: opacity var(--ec-duration-base) var(--ec-ease-out);
+    }
+
+    :is([data-slot="product-image-img"], [data-slot="product-image-previous"]) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      max-inline-size: none;
+      object-fit: cover;
+      opacity: 0;
+    }
+
+    [data-slot="product-image-previous"] {
+      opacity: 1;
+      transition: none;
+    }
+
+    @starting-style {
+      [data-slot="product-image"][data-state="revealed"] [data-slot="product-image-previous"] + [data-slot="product-image-img"] {
+        opacity: 0;
+      }
+    }
+  }
+}

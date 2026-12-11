@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#7C5CFF",
+    "accent": "#22D3EE",
+    "surface": "#0C0D12",
+    "ink": "#F2F3F7"
+  },
+  "typography": {
+    "fontDisplay": "\"Segoe UI\", system-ui, sans-serif",
+    "fontBody": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "typeScale": "editorial",
+    "buttonCase": "none",
+    "labelCase": "uppercase",
+    "fontAccent": "Georgia, \"Times New Roman\", serif"
+  },
+  "geometry": {
+    "radius": 8,
+    "shadowStyle": "hard",
+    "buttonRadius": "pill",
+    "borderTone": "ink",
+    "radiusScale": { "card": 2, "field": 0.5 }
+  },
+  "density": "compact",
+  "motion": "smooth",
+  "meta": { "brandName": "Stress Night (fixture)" },
+  "roles": {
+    "cta": {
+      "bg": { "angle": 90, "stops": ["#C8FF2E", "#22D3EE"] },
+      "hover": { "angle": 90, "stops": ["#B4EB1A", "#0EBFDA"] },
+      "border": "#F2F3F7",
+      "shadow": "sm",
+      "scope": "all"
+    },
+    "control": { "track": "#15171F", "thumb": "#7C5CFF", "thumbShadow": "sm", "thumbBorder": "#22D3EE" },
+    "surfaceAlt": "#15171F",
+    "bandTint": "#1B1530",
+    "selected": { "ring": "#22D3EE", "fill": "#10202A" },
+    "urgent": "#3A2A12",
+    "positive": "#12301F",
+    "star": "#FFD60A",
+    "highlight": "#C8FF2E",
+    "countdown": "#22D3EE",
+    "promo": { "bg": { "angle": 135, "stops": ["#4C1D95", "#7C3AED", "#0E7490"] }, "title": "#C8FF2E" }
+  }
+}

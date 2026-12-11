@@ -1,0 +1,163 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@keyframes cui-marquee {
+  to {
+    transform: translateX(calc(-100% - var(--cui-marquee-gap)));
+  }
+}
+
+@keyframes cui-marquee-rtl {
+  to {
+    transform: translateX(calc(100% + var(--cui-marquee-gap)));
+  }
+}
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="marquee"] {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--cui-space-2);
+      min-inline-size: 0;
+
+      &[data-direction="reverse"] [data-slot="marquee-group"] {
+        animation-direction: reverse;
+      }
+
+      &:dir(rtl) [data-slot="marquee-group"] {
+        animation-name: cui-marquee-rtl;
+      }
+
+      &[data-paused] [data-slot="marquee-group"] {
+        animation-play-state: paused;
+      }
+
+      &[data-pack="start"] [data-slot="marquee-group"] {
+        justify-content: flex-start;
+      }
+
+      @media (hover: hover) {
+        &[data-pause-on-hover] [data-slot="marquee-viewport"]:hover [data-slot="marquee-group"] {
+          animation-play-state: paused;
+        }
+      }
+    }
+
+    [data-slot="marquee-viewport"] {
+      display: flex;
+      flex: 1 1 auto;
+      gap: var(--cui-marquee-gap);
+      min-inline-size: 0;
+      overflow: hidden;
+
+      &:focus-within [data-slot="marquee-group"] {
+        animation-play-state: paused;
+      }
+    }
+
+    [data-slot="marquee-group"] {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--cui-marquee-gap);
+      min-inline-size: 100%;
+      animation: cui-marquee var(--_cui-marquee-duration, 30s) linear infinite;
+    }
+
+    [data-slot="marquee-toggle"] {
+      position: relative;
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 32px;
+      block-size: 32px;
+      padding: 0;
+      border: var(--ec-border-width) solid var(--ec-border);
+      border-radius: var(--cui-radius-full);
+      background: var(--ec-bg);
+      color: var(--ec-ink);
+
+      & svg {
+        inline-size: 14px;
+        block-size: 14px;
+      }
+
+      /* 44px tap area around the 32px drawing. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: min(0px, calc((100% - max(44px, var(--ec-space-unit) * 11)) / 2));
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--ec-border-strong);
+        }
+      }
+    }
+
+    /* Still from a viewport width: the list once, wrapped */
+    @media (width >= 48rem) {
+      [data-slot="marquee"][data-static-from="md"] {
+        & [data-slot="marquee-group"] {
+          flex: 1 1 auto;
+          flex-wrap: wrap;
+          animation: none;
+        }
+
+        & :is([data-slot="marquee-group"][data-clone], [data-slot="marquee-toggle"]) {
+          display: none;
+        }
+      }
+    }
+
+    @media (width >= 64rem) {
+      [data-slot="marquee"][data-static-from="lg"] {
+        & [data-slot="marquee-group"] {
+          flex: 1 1 auto;
+          flex-wrap: wrap;
+          animation: none;
+        }
+
+        & :is([data-slot="marquee-group"][data-clone], [data-slot="marquee-toggle"]) {
+          display: none;
+        }
+      }
+    }
+
+    /* Reduced motion: manual scroll, hide clone and toggle. */
+    @media (prefers-reduced-motion: reduce) {
+      [data-slot="marquee-viewport"] {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      [data-slot="marquee-group"] {
+        animation: none;
+      }
+
+      :is([data-slot="marquee-group"][data-clone], [data-slot="marquee-toggle"]) {
+        display: none;
+      }
+    }
+
+    &[data-motion="off"] {
+      [data-slot="marquee-viewport"] {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      [data-slot="marquee-group"] {
+        animation: none;
+      }
+
+      :is([data-slot="marquee-group"][data-clone], [data-slot="marquee-toggle"]) {
+        display: none;
+      }
+    }
+  }
+}

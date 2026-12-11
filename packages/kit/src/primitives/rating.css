@@ -1,0 +1,103 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="rating"] {
+      --_rating-star: var(--cui-space-4);
+      --_rating-score: 4ch;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cui-space-1);
+      max-inline-size: 100%;
+      color: var(--ec-ink);
+      font: var(--cui-weight-medium) var(--ec-text-sm) / var(--cui-leading-none) var(--ec-font-body);
+      white-space: nowrap;
+
+      &[data-size="sm"] {
+        --_rating-star: var(--cui-space-3);
+        font-size: var(--ec-text-xs);
+      }
+
+      &[data-size="lg"] {
+        --_rating-star: var(--cui-space-6);
+        font-size: var(--ec-text-body);
+      }
+
+      /* Clip wrapped count onto hidden second line. */
+      &:where(:has(> [data-slot="rating-count"])) {
+        flex-wrap: wrap;
+        row-gap: var(--cui-space-4);
+        block-size: max(var(--_rating-star), calc(1em * var(--cui-leading-none)));
+        clip-path: inset(calc(-1 * var(--cui-space-0-5)) -100vmax);
+      }
+    }
+
+    [data-slot="rating-score"] {
+      display: flex;
+      flex: 0 1 auto;
+      align-items: center;
+      gap: var(--cui-space-1);
+      min-inline-size: 0;
+
+      /* Baseline strut */
+      &::before {
+        content: "\200B";
+        content: "\200B" / "";
+        flex: none;
+        inline-size: 0;
+        margin-inline-end: calc(-1 * var(--cui-space-1));
+      }
+
+      & > svg {
+        flex: none;
+        inline-size: var(--_rating-star);
+        block-size: var(--_rating-star);
+        color: var(--ec-star-fill);
+      }
+    }
+
+    [data-slot="rating-text"] {
+      flex: 1 0 var(--_rating-score);
+      min-inline-size: 0;
+      max-inline-size: max-content;
+      overflow-x: clip;
+      text-overflow: ellipsis;
+    }
+
+    [data-slot="rating-count"] {
+      flex: none;
+    }
+
+    [data-slot="rating-stars"] {
+      position: relative;
+      display: inline-flex;
+      flex: none;
+
+      & svg {
+        flex: none;
+        inline-size: var(--_rating-star);
+        block-size: var(--_rating-star);
+      }
+    }
+
+    [data-slot="rating-stars-track"],
+    [data-slot="rating-stars-fill"] {
+      display: flex;
+      flex: none;
+    }
+
+    [data-slot="rating-stars-track"] {
+      color: var(--ec-border-strong);
+    }
+
+    [data-slot="rating-stars-fill"] {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: var(--_cui-rating-fill);
+      overflow: hidden;
+      color: var(--ec-star-fill);
+    }
+  }
+}

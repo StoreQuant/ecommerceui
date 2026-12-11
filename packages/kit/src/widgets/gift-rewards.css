@@ -1,0 +1,72 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="gift-rewards"] {
+      display: grid;
+      gap: var(--cui-space-2);
+    }
+
+    [data-slot="gift-rewards-hint"] {
+      margin: 0;
+      padding: 0;
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      line-height: var(--cui-space-4);
+      letter-spacing: normal;
+      text-transform: none;
+      text-wrap: pretty;
+    }
+
+    [data-slot="gift-rewards-value"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--cui-space-1) var(--cui-space-3);
+      padding-block-start: var(--cui-space-3);
+      border-block-start: calc(var(--ec-border-width) / 2) solid var(--ec-border);
+
+      &[data-unlocked] > [data-slot="gift-rewards-value-note"] {
+        color: var(--ec-positive-fg);
+      }
+    }
+
+    [data-slot="gift-rewards-value-amount"] {
+      color: var(--ec-ink);
+      font: var(--cui-weight-semibold) var(--ec-text-body) / calc(1em + var(--cui-space-1)) var(--ec-font-ui, var(--ec-font-display));
+    }
+
+    [data-slot="gift-rewards-value-note"] {
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-sm);
+      font-weight: var(--cui-weight-medium);
+      line-height: var(--ec-leading-body);
+    }
+
+    [data-slot="gift-rewards-eligibility"] {
+      display: flex;
+      align-items: start;
+      gap: var(--cui-space-1-5);
+      margin: 0;
+      padding: 0;
+      color: var(--ec-ink);
+      font-size: var(--ec-text-sm);
+      line-height: var(--ec-leading-body);
+      letter-spacing: normal;
+      text-transform: none;
+
+      & > svg {
+        flex: none;
+        inline-size: var(--cui-space-4);
+        block-size: var(--cui-space-4);
+        margin-block-start: calc((var(--ec-text-sm) * var(--ec-leading-body) - var(--cui-space-4)) / 2);
+      }
+
+      &[data-unlocked] {
+        color: var(--ec-positive-fg);
+      }
+    }
+  }
+}

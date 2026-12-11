@@ -1,0 +1,101 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="variant-matrix"] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cui-variant-matrix-gap);
+      inline-size: 100%;
+      min-inline-size: 0;
+      font-family: var(--ec-font-body);
+
+      &[data-number-style="none"] :is([data-slot="variant-matrix-header"], [data-slot="variant-matrix-row"]) {
+        grid-template-columns: repeat(var(--_cui-matrix-columns, 1), minmax(0, 1fr));
+      }
+
+      /* Number rail variants */
+      &[data-number-style="step"] [data-slot="variant-matrix-number"] {
+        inline-size: var(--cui-variant-matrix-step-size);
+        block-size: var(--cui-variant-matrix-step-size);
+        border-radius: var(--cui-radius-full);
+        background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+        color: var(--ec-ink-muted);
+        font-size: var(--ec-text-xs);
+        font-weight: var(--ec-weight-display);
+      }
+
+      &[data-number-style="hash"] [data-slot="variant-matrix-number"] {
+        inline-size: var(--cui-variant-matrix-number-col);
+        block-size: var(--cui-variant-matrix-number-col);
+        border-radius: var(--ec-radius-input);
+        corner-shape: var(--cui-corner-shape);
+        background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+        color: var(--ec-ink);
+        font-size: var(--ec-text-sm);
+        font-weight: var(--cui-weight-semibold);
+      }
+
+      &:is([data-number-style="step"], [data-number-style="hash"]) [data-slot="variant-matrix-row"][data-active] [data-slot="variant-matrix-number"] {
+        background: var(--ec-selected-border);
+        color: var(--ec-selected-border-fg, var(--ec-brand-fg));
+      }
+
+      /* Disabled */
+      &[data-disabled] {
+        & [data-slot="variant-matrix-column"] {
+          color: var(--ec-ink-subtle);
+        }
+
+        & :is([data-slot="variant-matrix-row"][data-active], [data-slot="variant-matrix-row"]) [data-slot="variant-matrix-number"] {
+          background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+          color: var(--ec-ink-subtle);
+        }
+      }
+    }
+
+    :is([data-slot="variant-matrix-header"], [data-slot="variant-matrix-row"]) {
+      display: grid;
+      grid-template-columns: var(--cui-variant-matrix-number-col, 2rem) repeat(var(--_cui-matrix-columns, 1), minmax(0, 1fr));
+      align-items: center;
+      gap: var(--cui-variant-matrix-gap);
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    [data-slot="variant-matrix-spacer"] {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    [data-slot="variant-matrix-column"] {
+      min-inline-size: 0;
+      color: var(--_on-fill, var(--ec-ink-muted));
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-semibold);
+      line-height: calc(1em + 4px);
+    }
+
+    [data-slot="variant-matrix-cell"] {
+      min-inline-size: 0;
+
+      & > * {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+    }
+
+    [data-slot="variant-matrix-number"] {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      align-self: center;
+      line-height: var(--cui-leading-none);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+  }
+}

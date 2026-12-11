@@ -1,0 +1,15 @@
+{
+  "id": "section-dr-faq-01",
+  "slug": "dr-faq-01",
+  "role": "faq",
+  "title": "Objection-Handling Direct-Response Accordion FAQ",
+  "description": "Accessible accordion FAQ engineered specifically to neutralize paid-traffic checkout hesitations (taste, onset speed, safety, subscription control, shipping, and refund terms).",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 60920,
+    "topVerticals": ["Supplements", "Skincare", "High-AOV Bundles", "Subscriptions"],
+    "avgConversionRole": "Bottom-of-funnel checkout hesitation & objection neutralization"
+  },
+  "addedAt": "2026-12-06"
+}

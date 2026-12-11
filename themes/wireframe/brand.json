@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#262626",
+    "accent": "#525252",
+    "surface": "#FFFFFF",
+    "ink": "#171717",
+    "darkSurface": "#171717"
+  },
+  "typography": {
+    "fontDisplay": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "typeScale": "default"
+  },
+  "geometry": {
+    "radius": 6,
+    "borderWidth": 1,
+    "shadowStyle": "none"
+  },
+  "density": "default",
+  "motion": "none",
+  "meta": {
+    "brandName": "Wireframe",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

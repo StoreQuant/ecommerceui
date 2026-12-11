@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#2C523B",
+    "accent": "#5C4033",
+    "surface": "#FBF9F5",
+    "ink": "#1E1A16",
+    "darkSurface": "#1B241E"
+  },
+  "typography": {
+    "fontDisplay": "\"Sofia Pro\", Georgia, serif",
+    "fontBody": "\"Inter\", system-ui, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "typeScale": "default"
+  },
+  "geometry": {
+    "radius": 10,
+    "borderWidth": 2,
+    "shadowStyle": "subtle"
+  },
+  "density": "default",
+  "motion": "smooth",
+  "meta": {
+    "brandName": "Tierra Botanicals",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

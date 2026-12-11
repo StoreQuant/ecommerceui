@@ -1,0 +1,16 @@
+{
+  "id": "template-science-listicle-02",
+  "slug": "science-listicle-02",
+  "type": "listicle",
+  "title": "Clinical Science-Backed 5-Reason Presell Listicle",
+  "description": "Longevity editorial presell listicle featuring a consumer science publication masthead, doctor-editor byline, 2-column 65ch reading layout with sticky 320px right offer summary rail, 5 numbered clinical reasons pairing 4:3 and 16:9 media with cost-consolidation math and horizontal CSS comparison bars, mid-article micro-CTA after reason 3, full TierSelector end offer box, 90-day guarantee, and live-synced StickyBuyBar.",
+  "locales": ["en", "pt-BR", "es"],
+  "sectionsUsed": [],
+  "storequantBenchmark": {
+    "archetype": "Clinical Longevity Presell Listicle",
+    "observedActiveAdsBand": "4,200+ concurrent paid ads",
+    "primaryTraffic": "Meta / Native Editorial Cold Acquisition",
+    "conversionPattern": "Consumer science authority -> 6-bottle consolidation math -> Mid-article micro-CTA -> TierSelector close"
+  },
+  "addedAt": "2026-12-06"
+}

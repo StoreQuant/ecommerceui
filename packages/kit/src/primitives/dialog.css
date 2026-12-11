@@ -1,0 +1,429 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@keyframes cui-dialog-band-scrolled {
+  from {
+    box-shadow: 0 var(--cui-dialog-rule-width) 0 0 transparent;
+  }
+
+  to {
+    box-shadow: 0 var(--cui-dialog-rule-width) 0 0 var(--ec-border);
+  }
+}
+
+@keyframes cui-dialog-band-more {
+  from {
+    box-shadow: inset 0 var(--cui-dialog-rule-width) 0 0 var(--ec-border);
+  }
+
+  to {
+    box-shadow: inset 0 var(--cui-dialog-rule-width) 0 0 transparent;
+  }
+}
+
+@keyframes cui-dialog-rule-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cui-dialog-rule-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@layer components.ec {
+  .cui-root {
+    /* Backdrop */
+    [data-slot="dialog-backdrop"] {
+      position: fixed;
+      inset: 0;
+      z-index: var(--cui-dialog-z-index);
+      background: var(--cui-scrim);
+      backdrop-filter: blur(var(--cui-scrim-blur));
+      transition: opacity var(--ec-duration-base) var(--ec-ease-out);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+      }
+    }
+
+    /* Popup */
+    [data-slot="dialog-content"] {
+      --_dlg-title-line: calc(var(--cui-text-xl) * var(--cui-leading-tight));
+      --_dlg-lead-line: var(--_dlg-title-line);
+      --_dlg-close-top: calc(var(--cui-dialog-padding) + (var(--_dlg-lead-line) - var(--cui-space-8)) / 2);
+      --_dlg-close-end: max(0px, calc(var(--cui-dialog-padding) - var(--cui-space-3)));
+      --_dlg-close-reserve: calc(var(--cui-space-8) + var(--_dlg-close-end) - var(--cui-dialog-padding) + var(--cui-space-2));
+      --_dlg-bar-size: calc(var(--cui-dialog-padding) - var(--cui-space-1));
+      --_dlg-title-travel: 0px;
+      position: fixed;
+      inset: 0;
+      z-index: calc(var(--cui-dialog-z-index) + 1);
+      container-type: scroll-state;
+      display: flex;
+      flex-direction: column;
+      gap: var(--cui-space-4);
+      inline-size: min(var(--cui-dialog-width), calc(100vw - var(--cui-space-8)));
+      block-size: fit-content;
+      max-block-size: calc(100dvh - var(--cui-space-8));
+      margin: auto;
+      padding: var(--cui-dialog-padding);
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scroll-padding-block: calc(var(--_dlg-bar-size) + var(--cui-space-1)) var(--cui-dialog-padding);
+      scrollbar-width: thin;
+      scrollbar-color: var(--ec-border-strong) transparent;
+      border-radius: var(--cui-radius-dialog);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-bg);
+      box-shadow:
+        0 0 0 var(--cui-dialog-rule-width) var(--ec-border),
+        var(--ec-shadow-lg);
+      color: var(--ec-ink);
+      font: var(--cui-weight-normal) var(--ec-text-sm) / var(--ec-leading-body) var(--ec-font-body);
+      transition:
+        opacity var(--ec-duration-base) var(--ec-ease-out),
+        transform var(--ec-duration-base) var(--ec-ease-out);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+        transform: translateY(var(--cui-motion-distance)) scale(0.98);
+      }
+
+      @supports (container-type: scroll-state) or (animation-timeline: scroll()) {
+        scrollbar-width: none;
+      }
+
+      & > * {
+        flex: none;
+        isolation: isolate;
+      }
+
+      &:has(> [data-slot="dialog-close-corner"] + :is([data-slot="dialog-header"], [data-slot="dialog-media"])) {
+        --_dlg-bar-size: calc(var(--_dlg-close-top) + var(--cui-space-8) + var(--cui-space-0-5));
+      }
+
+      &:has(> [data-slot="dialog-close-corner"] + [data-slot="dialog-header"] > [data-slot="dialog-eyebrow"]:first-child) {
+        --_dlg-lead-line: calc(var(--ec-text-xs) * var(--ec-leading-body));
+        --_dlg-title-travel: calc(var(--_dlg-lead-line) + var(--cui-space-1-5) - (var(--_dlg-lead-line) - var(--_dlg-title-line)) / 2);
+      }
+
+      &:has(> [data-slot="dialog-close-corner"] + [data-slot="dialog-media"]) {
+        --_dlg-close-top: var(--cui-space-3);
+        --_dlg-close-end: var(--cui-space-3);
+      }
+
+      /* Keep keyboard focus clear of sticky header/footer bands. */
+      &:has(> [data-slot="dialog-close-corner"] + [data-slot="dialog-header"]) {
+        scroll-padding-block-start: calc(
+          max(
+              var(--_dlg-bar-size),
+              var(--cui-dialog-padding) + (var(--_dlg-lead-line) - var(--_dlg-title-line)) / 2 + var(--_cui-dialog-title-size, 0px)
+            ) + var(--cui-space-1)
+        );
+      }
+
+      &:has(> [data-slot="dialog-footer"]:last-child) {
+        scroll-padding-block-end: calc(var(--_cui-dialog-footer-size, calc(var(--ec-space-unit) * 27)) + var(--cui-space-1));
+      }
+
+      &:has(> :is([data-slot="dialog-close-corner"], [data-slot="dialog-footer"]:last-child):focus-within) {
+        scroll-padding-block: 0;
+      }
+
+      /* Sticky top mask band */
+      &::before {
+        content: "";
+        position: sticky;
+        inset-block-start: calc(-1 * var(--cui-dialog-padding));
+        z-index: 1;
+        flex: none;
+        block-size: var(--_dlg-bar-size);
+        margin: calc(-1 * var(--cui-dialog-padding)) calc(-1 * var(--cui-dialog-padding))
+          calc(var(--cui-dialog-padding) - var(--_dlg-bar-size) - var(--cui-space-4));
+        background: var(--ec-bg);
+      }
+
+      /* Sticky bottom mask band when no footer is present */
+      &:not(:has(> [data-slot="dialog-footer"]:last-child))::after {
+        content: "";
+        position: sticky;
+        inset-block-end: calc(-1 * var(--cui-dialog-padding));
+        z-index: 1;
+        flex: none;
+        block-size: var(--cui-dialog-padding);
+        margin: calc(-1 * var(--cui-space-4)) calc(-1 * var(--cui-dialog-padding)) calc(-1 * var(--cui-dialog-padding));
+        border-block-start: var(--cui-space-1) solid transparent;
+        background: var(--ec-bg) padding-box;
+      }
+    }
+
+    @container scroll-state(scrollable: top) {
+      [data-slot="dialog-content"]:not(:has(> [data-slot="dialog-close-corner"] + [data-slot="dialog-header"]))::before {
+        box-shadow: 0 var(--cui-dialog-rule-width) 0 0 var(--ec-border);
+      }
+    }
+
+    @container scroll-state(scrollable: bottom) {
+      [data-slot="dialog-content"]:not(:has(> [data-slot="dialog-footer"]:last-child))::after {
+        box-shadow: inset 0 var(--cui-dialog-rule-width) 0 0 var(--ec-border);
+      }
+    }
+
+    /* Corner close */
+    [data-slot="dialog-close-corner"] {
+      position: sticky;
+      inset-block-start: calc(var(--_dlg-close-top) - var(--cui-dialog-padding));
+      z-index: 2;
+      align-self: flex-end;
+      display: grid;
+      place-items: center;
+      inline-size: var(--cui-space-8);
+      block-size: var(--cui-space-8);
+      margin-block: calc(var(--_dlg-close-top) - var(--cui-dialog-padding))
+        calc(var(--cui-dialog-padding) - var(--_dlg-close-top) - var(--cui-space-8) - var(--cui-space-4));
+      margin-inline-end: calc(var(--_dlg-close-end) - var(--cui-dialog-padding));
+      border-radius: var(--ec-radius-input);
+      background: var(--ec-bg);
+      color: var(--ec-ink-muted);
+      transition:
+        background-color var(--ec-duration-fast) var(--ec-ease-out),
+        color var(--ec-duration-fast) var(--ec-ease-out);
+
+      /* 44px touch target around 32px button */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc((var(--cui-space-8) - var(--ec-space-unit) * 11) / 2);
+      }
+
+      & svg {
+        inline-size: var(--cui-space-4);
+        block-size: var(--cui-space-4);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ec-surface);
+          color: var(--ec-ink);
+        }
+      }
+
+      &:active {
+        background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+        color: var(--ec-ink);
+      }
+
+      &:focus-visible {
+        outline-offset: calc(var(--cui-space-0-5) * -1);
+      }
+
+      &:has(+ [data-slot="dialog-media"]) {
+        color: var(--ec-ink);
+
+        @media (hover: hover) {
+          &:hover {
+            background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+          }
+        }
+      }
+    }
+
+    /* Media */
+    [data-slot="dialog-media"] {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      block-size: var(--cui-dialog-media-height);
+      overflow: hidden;
+      border-radius: var(--cui-radius-image);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-surface);
+
+      & > svg {
+        inline-size: calc(var(--ec-space-unit) * 20);
+        block-size: calc(var(--ec-space-unit) * 20);
+      }
+
+      & :is(img, video) {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+      }
+    }
+
+    [data-slot="dialog-content"] > [data-slot="dialog-media"]:first-child,
+    [data-slot="dialog-close-corner"] + [data-slot="dialog-media"] {
+      position: relative;
+      z-index: 1;
+      margin: calc(-1 * var(--cui-dialog-padding)) calc(-1 * var(--cui-dialog-padding)) 0;
+      border-radius: 0;
+    }
+
+    /* Header */
+    [data-slot="dialog-header"] {
+      display: grid;
+      gap: var(--cui-space-1-5);
+      min-inline-size: 0;
+    }
+
+    [data-slot="dialog-eyebrow"] {
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      font-weight: var(--ec-weight-display);
+      line-height: var(--ec-leading-body);
+      letter-spacing: var(--ec-tracking-caps);
+      text-transform: uppercase;
+    }
+
+    [data-slot="dialog-title"] {
+      margin: 0;
+      padding: 0;
+      color: var(--ec-ink);
+      font: var(--ec-weight-display) var(--cui-text-xl) / var(--cui-leading-tight) var(--ec-font-ui, var(--ec-font-display));
+      letter-spacing: normal;
+      text-transform: none;
+      text-wrap: balance;
+    }
+
+    [data-slot="dialog-description"] {
+      margin: 0;
+      padding: 0;
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-sm);
+      line-height: var(--ec-leading-body);
+      text-wrap: pretty;
+    }
+
+    /* Header beside corner close */
+    [data-slot="dialog-close-corner"] + [data-slot="dialog-header"] {
+      display: contents;
+
+      & > * {
+        flex: none;
+        isolation: isolate;
+      }
+
+      & > * + * {
+        margin-block-start: calc(var(--cui-space-1-5) - var(--cui-space-4));
+      }
+
+      & > :is([data-slot="dialog-eyebrow"], [data-slot="dialog-title"]) {
+        position: relative;
+        z-index: 1;
+        padding-inline-end: var(--_dlg-close-reserve);
+      }
+
+      & > [data-slot="dialog-title"] {
+        position: sticky;
+        inset-block-start: calc((var(--_dlg-lead-line) - var(--_dlg-title-line)) / 2);
+        container-type: scroll-state;
+        margin-inline: calc(-1 * var(--cui-dialog-padding));
+        margin-block-end: calc(-1 * var(--cui-space-1-5));
+        padding-inline: var(--cui-dialog-padding) calc(var(--cui-dialog-padding) + var(--_dlg-close-reserve));
+        padding-block-end: var(--cui-space-1-5);
+        background: var(--ec-bg);
+      }
+    }
+
+    @container scroll-state(stuck: top) {
+      [data-slot="dialog-close-corner"] + [data-slot="dialog-header"] > [data-slot="dialog-title"]::after {
+        content: "";
+        position: absolute;
+        inset: 100% 0 auto;
+        block-size: var(--cui-dialog-rule-width);
+        background: var(--ec-border);
+      }
+    }
+
+    [data-slot="dialog-body"] {
+      display: grid;
+      gap: var(--cui-space-3);
+      min-inline-size: 0;
+    }
+
+    /* Footer */
+    [data-slot="dialog-footer"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--cui-space-3);
+
+      & > * {
+        flex: 1 1 100%;
+      }
+
+      & > [data-slot="button"]:not([data-block]) {
+        flex: 1 1 0;
+      }
+
+      &:last-child {
+        position: sticky;
+        inset-block-end: calc(-1 * var(--cui-dialog-padding));
+        z-index: 1;
+        container-type: scroll-state;
+        margin: calc(var(--cui-space-1) - var(--cui-space-4)) calc(-1 * var(--cui-dialog-padding)) calc(-1 * var(--cui-dialog-padding));
+        padding: calc(var(--cui-space-4) - var(--cui-space-1)) var(--cui-dialog-padding) var(--cui-dialog-padding);
+        background: var(--ec-bg);
+      }
+    }
+
+    @container scroll-state(stuck: bottom) {
+      [data-slot="dialog-footer"]:last-child::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        block-size: var(--cui-dialog-rule-width);
+        background: var(--ec-border);
+      }
+    }
+
+    /* Scroll-timeline fallback when scroll-state queries are unsupported */
+    @supports (not (container-type: scroll-state)) and (animation-timeline: scroll()) {
+      [data-slot="dialog-content"]:not(:has(> [data-slot="dialog-close-corner"] + [data-slot="dialog-header"]))::before {
+        animation: cui-dialog-band-scrolled linear both;
+        animation-timeline: scroll();
+        animation-range: 0% var(--cui-space-2);
+      }
+
+      [data-slot="dialog-content"]:not(:has(> [data-slot="dialog-footer"]:last-child))::after {
+        animation: cui-dialog-band-more linear both;
+        animation-timeline: scroll();
+        animation-range: calc(100% - var(--cui-space-2)) 100%;
+      }
+
+      [data-slot="dialog-close-corner"] + [data-slot="dialog-header"] > [data-slot="dialog-title"]::after,
+      [data-slot="dialog-footer"]:last-child::before {
+        content: "";
+        position: absolute;
+        block-size: var(--cui-dialog-rule-width);
+        background: var(--ec-border);
+        opacity: 0;
+        animation: cui-dialog-rule-in linear both;
+        animation-timeline: scroll();
+      }
+
+      [data-slot="dialog-close-corner"] + [data-slot="dialog-header"] > [data-slot="dialog-title"]::after {
+        inset: 100% 0 auto;
+        animation-range: var(--_dlg-title-travel) calc(var(--_dlg-title-travel) + var(--cui-space-2));
+      }
+
+      [data-slot="dialog-footer"]:last-child::before {
+        inset: 0 0 auto;
+        animation-name: cui-dialog-rule-out;
+        animation-range: calc(100% - var(--cui-space-2)) 100%;
+      }
+    }
+  }
+}

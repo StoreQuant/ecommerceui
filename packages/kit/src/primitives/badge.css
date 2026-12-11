@@ -1,0 +1,109 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="badge"] {
+      /* Shared with selector.css for rotated start-edge badges. */
+      --_badge-px: calc(var(--cui-badge-padding-x) + var(--cui-space-0-5));
+      --_badge-py: calc(var(--cui-badge-padding-y) + var(--cui-space-0-5));
+      display: inline-block;
+      /* Whole in a squeezed row; an ellipsis only past its column. */
+      flex-shrink: 0;
+      max-inline-size: 100%;
+      overflow: hidden;
+      padding: calc(var(--_badge-py) - var(--cui-badge-border-width)) calc(var(--_badge-px) - var(--cui-badge-border-width));
+      border: var(--cui-badge-border-width) solid transparent;
+      border-radius: var(--ec-radius-badge);
+      font: var(--ec-weight-ui, var(--cui-weight-semibold)) var(--ec-text-xs) / var(--cui-leading-none) var(--ec-font-control, var(--ec-font-ui, var(--ec-font-body)));
+      letter-spacing: var(--cui-tracking-badge);
+      text-overflow: ellipsis;
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      white-space: nowrap;
+      vertical-align: middle;
+
+      & > svg {
+        display: inline-block;
+        inline-size: 1em;
+        block-size: 1em;
+        margin-inline-end: var(--cui-space-1);
+        vertical-align: top;
+      }
+
+      &:has(> svg) {
+        display: inline-flex;
+        align-items: center;
+
+        & > svg {
+          flex: none;
+        }
+      }
+
+      &[data-size="sm"] {
+        --_badge-px: var(--cui-badge-padding-x);
+        --_badge-py: var(--cui-badge-padding-y);
+        font-size: var(--cui-text-2xs);
+      }
+
+      &[data-shape="rounded"] {
+        border-radius: var(--ec-radius-input);
+      }
+
+      &[data-variant="neutral"] {
+        background: var(--ec-chip-bg, var(--ec-surface));
+        color: var(--ec-chip-fg, var(--ec-ink));
+      }
+
+      &[data-variant="accent"] {
+        background: var(--ec-badge-accent-bg, var(--ec-selected-border));
+        color: var(--ec-badge-accent-fg, var(--ec-selected-border-fg, var(--ec-brand-fg)));
+      }
+
+      &[data-variant="brand"] {
+        background: var(--ec-brand);
+        color: var(--ec-brand-fg);
+      }
+
+      &[data-variant="popular"] {
+        background: var(--ec-badge-popular-bg);
+        color: var(--ec-badge-popular-fg);
+      }
+
+      &[data-variant="solid"] {
+        background: var(--ec-ink);
+        color: var(--ec-bg);
+      }
+
+      &[data-variant="outline"] {
+        border-color: var(--ec-border-strong);
+        background: var(--ec-bg);
+        color: var(--ec-ink);
+      }
+
+      &[data-variant="sale"] {
+        background: var(--ec-sale-bg);
+        color: var(--ec-sale-fg);
+      }
+
+      &[data-variant="savings"] {
+        background: var(--ec-savings-bg);
+        color: var(--ec-savings-fg);
+      }
+
+      &[data-variant="urgency"] {
+        background: var(--ec-urgent-bg);
+        color: var(--ec-urgent-fg);
+      }
+
+      &[data-variant="positive"] {
+        background: var(--ec-positive-bg);
+        color: var(--ec-positive-fg);
+      }
+
+      &[data-variant="info"] {
+        background: var(--ec-info-bg, var(--ec-brand-subtle));
+        color: var(--ec-info-fg, var(--ec-brand-ink));
+      }
+    }
+  }
+}

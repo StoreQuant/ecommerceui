@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ecommerceui.com/schemas/brand.schema.json",
+  "colors": {
+    "brand": "#0B4F9C",
+    "accent": "#0D9488",
+    "surface": "#FFFFFF",
+    "ink": "#0F172A",
+    "darkSurface": "#0A1D37"
+  },
+  "typography": {
+    "fontDisplay": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif",
+    "fontBody": "\"Inter\", system-ui, -apple-system, sans-serif",
+    "fontMono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+    "typeScale": "default"
+  },
+  "geometry": {
+    "radius": 8,
+    "borderWidth": 1,
+    "shadowStyle": "subtle"
+  },
+  "density": "default",
+  "motion": "snappy",
+  "meta": {
+    "brandName": "Acme Wellness",
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

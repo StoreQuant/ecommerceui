@@ -1,0 +1,15 @@
+{
+  "id": "section-offer-hero-01",
+  "slug": "offer-hero-01",
+  "role": "hero",
+  "title": "Direct-Response Offer PDP Hero with 3-Tier Bundle & Subscribe Selector",
+  "description": "Two-column direct-response offer hero featuring an interactive product showcase with trust overlays, 3-tier bundle pack selector, Subscribe & Save toggle, live free-gift unlock progress bar, and guarantee micro-badges.",
+  "targets": ["react", "html"],
+  "locales": ["en", "pt-BR", "es"],
+  "storequantTelemetry": {
+    "observedPages": 62410,
+    "topVerticals": ["Sleep & Calm", "Daily Supplements", "Skincare", "Pet Health"],
+    "avgConversionRole": "Primary above-the-fold bundle selection & AOV lift engine"
+  },
+  "addedAt": "2026-12-06"
+}

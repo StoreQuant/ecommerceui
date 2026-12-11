@@ -1,0 +1,219 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="prize-cards"] {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(max(var(--cui-prize-card-min-width), (100% - (var(--_cui-prize-columns) - 1) * var(--cui-space-3)) / var(--_cui-prize-columns)), 1fr)
+      );
+      gap: var(--cui-space-3);
+      min-inline-size: 0;
+      max-inline-size: calc(var(--_cui-prize-columns) * var(--cui-prize-card-max-width) + (var(--_cui-prize-columns) - 1) * var(--cui-space-3));
+      color: var(--ec-ink);
+      font-family: var(--ec-font-body);
+    }
+
+    /* Card & 3D flip */
+    [data-slot="prize-card"] {
+      --_pc-inset: var(--cui-space-2);
+      --_pc-title-lh: calc(var(--ec-text-sm) + var(--cui-space-1));
+      --_pc-status-lh: calc(var(--ec-text-xs) + var(--cui-space-1));
+      --_pc-title-room: calc(var(--_pc-title-lh) * 2);
+      --_pc-caption: calc(var(--_pc-title-room) + var(--_pc-status-lh) + var(--cui-space-1) + var(--_pc-inset));
+      min-inline-size: 0;
+      perspective: calc(var(--ec-space-unit) * 400);
+
+      &[data-flipped] {
+        & [data-slot="prize-card-inner"] {
+          transform: rotateY(180deg);
+        }
+
+        & [data-slot="prize-card-face"] {
+          visibility: visible;
+          transition: none;
+        }
+
+        & [data-slot="prize-card-back"] {
+          visibility: hidden;
+          transition: visibility 0s linear var(--cui-duration-slow);
+        }
+      }
+
+      &[data-disabled] [data-slot="prize-card-back"] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    [data-slot="prize-card-inner"] {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--cui-duration-slow) var(--ec-ease-out);
+
+      &::before {
+        content: "";
+        display: block;
+        padding-block-start: max(
+          calc(100% / (var(--cui-prize-card-ratio))),
+          calc(
+            (100% - var(--ec-selected-width, var(--cui-selected-width)) * 2) / (var(--cui-prize-card-media-ratio)) + var(--_pc-caption) + var(--_pc-inset) +
+              var(--ec-selected-width, var(--cui-selected-width)) * 2
+          )
+        );
+      }
+    }
+
+    :is([data-slot="prize-card-back"], [data-slot="prize-card-face"]) {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: var(--ec-radius-card);
+      corner-shape: var(--cui-corner-shape);
+      backface-visibility: hidden;
+    }
+
+    /* Face-down back */
+    [data-slot="prize-card-back"] {
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 0;
+      border: var(--ec-border-width) solid var(--ec-border);
+      background: var(--ec-surface);
+      color: var(--ec-ink-muted);
+      font: inherit;
+      cursor: pointer;
+      transition:
+        border-color var(--ec-duration-fast) var(--ec-ease-out),
+        background-color var(--ec-duration-fast) var(--ec-ease-out),
+        opacity var(--ec-duration-base) var(--ec-ease-out);
+
+      @media (hover: hover) {
+        &:not(:disabled):hover {
+          border-color: var(--ec-border-strong);
+          background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ec-ring);
+        outline-offset: 2px;
+      }
+
+      &:not(:disabled):active {
+        border-color: var(--ec-border-strong);
+        background: color-mix(in oklab, var(--ec-ink) 7%, var(--ec-bg));
+      }
+    }
+
+    [data-slot="prize-card-icon"] {
+      inline-size: var(--cui-prize-card-icon-size);
+      block-size: var(--cui-prize-card-icon-size);
+    }
+
+    /* Revealed face */
+    [data-slot="prize-card-face"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--cui-space-1);
+      overflow: hidden;
+      padding-block: var(--_pc-inset);
+      --_on-fill: var(--ec-selected-fg);
+      border: var(--ec-selected-width, var(--cui-selected-width)) solid var(--ec-selected-border);
+      background: var(--ec-selected-bg);
+      color: var(--ec-selected-fg, var(--ec-ink));
+      text-align: center;
+      visibility: hidden;
+      transform: rotateY(180deg);
+      transition: visibility 0s linear var(--cui-duration-slow);
+
+      &:focus-visible {
+        outline: 2px solid var(--ec-ring);
+        outline-offset: 0;
+      }
+
+      &:not(:has([data-slot="prize-card-status"])) [data-slot="prize-card-media"] {
+        block-size: calc(100% - var(--_pc-title-room));
+      }
+
+      &:not(:has([data-slot="prize-card-title"])) [data-slot="prize-card-media"] {
+        block-size: calc(100% - var(--_pc-status-lh));
+      }
+
+      &:not(:has([data-slot="prize-card-title"], [data-slot="prize-card-status"])) {
+        padding-block: 0;
+
+        & [data-slot="prize-card-media"] {
+          block-size: 100%;
+          margin-block: 0;
+          border-radius: var(--_pc-corner);
+        }
+      }
+    }
+
+    [data-slot="prize-card-media"] {
+      --_pc-corner: max(0px, calc(var(--ec-radius-card) - var(--ec-selected-width, var(--cui-selected-width))));
+      position: relative;
+      display: grid;
+      flex: 0 1 auto;
+      place-items: center;
+      inline-size: 100%;
+      block-size: calc(100% + var(--_pc-inset) - var(--_pc-caption));
+      min-block-size: calc(var(--cui-prize-card-icon-size) + var(--_pc-inset) * 2);
+      margin-block: calc(var(--_pc-inset) * -1) calc(var(--_pc-inset) - var(--cui-space-1));
+      overflow: hidden;
+      border-radius: var(--_pc-corner) var(--_pc-corner) 0 0;
+
+      & > :is(img, svg, picture, [data-slot]) {
+        position: absolute;
+        inset: 0;
+      }
+
+      & > :is(img, svg, picture, [data-slot]),
+      & > picture > img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    :is([data-slot="prize-card-title"], [data-slot="prize-card-status"]) {
+      display: -webkit-box;
+      flex: none;
+      max-inline-size: 100%;
+      padding-inline: calc(var(--_pc-inset) + var(--cui-space-1));
+      overflow: hidden;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    [data-slot="prize-card-title"] {
+      font: var(--cui-weight-semibold) var(--ec-text-sm) / var(--_pc-title-lh) var(--ec-font-ui, var(--ec-font-display));
+    }
+
+    [data-slot="prize-card-status"] {
+      color: var(--_on-fill, var(--ec-positive-fg));
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-semibold);
+      line-height: var(--_pc-status-lh);
+    }
+
+    [data-slot="prize-card-title"],
+    :not([data-slot="prize-card-title"]) + [data-slot="prize-card-status"] {
+      margin-block-start: auto;
+    }
+
+    [data-slot="prize-card-status"],
+    [data-slot="prize-card-title"]:not(:has(+ [data-slot="prize-card-status"])) {
+      margin-block-end: auto;
+    }
+  }
+}

@@ -1,0 +1,454 @@
+@layer theme, base, components, utilities;
+@layer components.ec-base, components.ec;
+
+@layer components.ec {
+  .cui-root {
+    [data-slot="reward-progress"] {
+      --_rp-marker: var(--cui-reward-progress-marker-size);
+      position: relative;
+      inline-size: 100%;
+      min-inline-size: 0;
+      color: var(--ec-ink);
+      font-family: var(--ec-font-body);
+
+      &[data-size="sm"] {
+        --_rp-marker: var(--cui-reward-progress-marker-size-sm);
+
+        & [data-slot="reward-progress-marker"] {
+          font-size: var(--cui-text-2xs);
+        }
+      }
+
+      &[data-size="lg"] {
+        --_rp-marker: var(--cui-reward-progress-marker-size-lg);
+
+        & [data-slot="reward-progress-marker"] {
+          font-size: var(--ec-text-sm);
+        }
+      }
+
+      &:dir(rtl) [data-slot="reward-progress-fill"] {
+        transform: translateX(calc(100% - var(--_cui-progress)));
+      }
+    }
+
+    [data-slot="reward-progress-list"] {
+      display: flex;
+      list-style: none;
+    }
+
+    [data-slot="reward-progress-step"] {
+      position: relative;
+      min-inline-size: 0;
+
+      &:is([data-status="complete"], [data-status="current"]) [data-slot="reward-progress-marker"] {
+        border-color: var(--cui-reward-progress-fill);
+        background: var(--cui-reward-progress-fill);
+        color: var(--ec-positive-bg);
+      }
+    }
+
+    [data-slot="reward-progress-message"] {
+      margin: 0 0 var(--cui-space-3);
+      color: var(--ec-ink);
+      font-family: var(--ec-font-body);
+      font-size: var(--ec-text-sm);
+      font-weight: var(--cui-weight-medium);
+
+      &[data-complete] {
+        color: var(--ec-positive-fg);
+      }
+    }
+
+    /* Marker */
+    [data-slot="reward-progress-marker"] {
+      position: relative;
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: var(--_rp-marker);
+      block-size: var(--_rp-marker);
+      border: var(--ec-border-width) solid var(--ec-border-strong);
+      border-radius: var(--cui-radius-full);
+      background: var(--ec-bg);
+      color: var(--ec-ink-muted);
+      font-size: var(--ec-text-xs);
+      font-weight: var(--cui-weight-normal);
+      line-height: var(--cui-leading-none);
+      transition:
+        background-color var(--ec-duration-base) var(--ec-ease-out),
+        border-color var(--ec-duration-base) var(--ec-ease-out),
+        color var(--ec-duration-base) var(--ec-ease-out);
+    }
+
+    :is([data-slot="reward-progress-marker-content"], [data-slot="reward-progress-check"]) {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+      transition:
+        opacity var(--ec-duration-base) var(--ec-ease-out),
+        scale var(--ec-duration-base) var(--ec-ease-out);
+    }
+
+    [data-slot="reward-progress-check"] {
+      opacity: 0;
+      scale: 0.5;
+
+      & svg {
+        inline-size: calc(var(--_rp-marker) / 2);
+        block-size: calc(var(--_rp-marker) / 2);
+      }
+    }
+
+    [data-slot="reward-progress-marker-content"] > svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    /* Steps layout */
+    [data-slot="reward-progress"][data-layout="steps"] {
+      --_rp-gap: var(--cui-space-3);
+      container: ec-reward-progress / inline-size;
+
+      & [data-slot="reward-progress-step"] {
+        display: grid;
+        flex: 1 1 0;
+        grid-template-columns: var(--_rp-marker) 1fr;
+        align-content: start;
+        align-items: center;
+        row-gap: var(--cui-space-2);
+
+        &:last-child {
+          flex: 0 1 auto;
+          grid-template-columns: var(--_rp-marker);
+        }
+
+        &:not(:last-child)::after {
+          content: "";
+          grid-area: 1 / 2;
+          block-size: var(--cui-reward-progress-connector);
+          margin: var(--cui-space-0-5);
+          background: var(--ec-border);
+          transition: background-color var(--ec-duration-base) var(--ec-ease-out);
+        }
+
+        &:has(+ :is([data-status="complete"], [data-status="current"]))::after {
+          background: var(--cui-reward-progress-fill);
+        }
+      }
+
+      &[data-size="lg"] [data-slot="reward-progress-step"]::after {
+        block-size: var(--cui-reward-progress-connector-lg);
+      }
+
+      & [data-slot="reward-progress-marker"] {
+        grid-area: 1 / 1;
+      }
+
+      & [data-slot="reward-progress-step"][data-status="complete"] [data-slot="reward-progress-marker-content"] {
+        opacity: 0;
+        scale: 0.5;
+      }
+
+      & [data-slot="reward-progress-step"][data-status="complete"] [data-slot="reward-progress-check"] {
+        opacity: 1;
+        scale: 1;
+      }
+
+      &[data-variant="outline"] [data-slot="reward-progress-step"][data-status="current"] [data-slot="reward-progress-marker"] {
+        border: calc(var(--ec-border-width) * 2) solid var(--cui-reward-progress-fill);
+        background: var(--ec-bg);
+        color: var(--ec-ink);
+      }
+
+      & [data-slot="reward-progress-label"] {
+        grid-area: 2 / 1;
+        justify-self: center;
+        color: var(--ec-ink-muted);
+        font-size: var(--ec-text-xs);
+        line-height: var(--ec-leading-body);
+        text-align: center;
+
+        &:not(.cui-sr-only) {
+          inline-size: max-content;
+          min-inline-size: min-content;
+          max-inline-size: min(
+            ((100cqi - var(--_rp-marker)) / max(1, var(--_cui-reward-progress-count, 2) - 1) + var(--_rp-marker) / 2 - var(--_rp-gap)) / 1.5,
+            (100cqi - var(--_rp-gap)) / 2
+          );
+          text-wrap: balance;
+        }
+
+        &.cui-sr-only {
+          grid-area: 1 / 1;
+          inset-block-start: 0;
+          inset-inline-start: 0;
+          margin: 0;
+        }
+      }
+
+      & [data-slot="reward-progress-step"]:first-child [data-slot="reward-progress-label"] {
+        justify-self: start;
+        text-align: start;
+      }
+
+      & [data-slot="reward-progress-step"]:last-child:not(:first-child) [data-slot="reward-progress-label"] {
+        justify-self: end;
+        text-align: end;
+      }
+
+      & [data-slot="reward-progress-step"][data-status="current"] [data-slot="reward-progress-label"] {
+        color: var(--ec-ink);
+      }
+    }
+
+    /* Tiers & meter shared */
+    [data-slot="reward-progress"]:is([data-layout="tiers"], [data-layout="meter"]) {
+      --_rp-gap: var(--cui-space-2);
+      --_rp-tier: min(
+        var(--cui-reward-progress-tier-width),
+        (100cqi - (var(--_cui-reward-progress-count, 1) - 1) * var(--_rp-gap)) / var(--_cui-reward-progress-count, 1)
+      );
+      --_rp-badge: calc(var(--cui-text-2xs) + var(--cui-badge-padding-y) * 2);
+      container: ec-reward-progress / inline-size;
+      padding-inline: var(--_rp-pad);
+
+      & [data-slot="reward-progress-list"] {
+        justify-content: space-between;
+        column-gap: var(--_rp-gap);
+      }
+
+      & [data-slot="reward-progress-step"] {
+        z-index: 1;
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        inline-size: var(--_rp-tier);
+        text-align: center;
+      }
+    }
+
+    [data-slot="reward-progress-bar"] {
+      position: absolute;
+      inset-inline: calc(var(--_rp-pad) + var(--_rp-tier) / 2);
+      overflow: hidden;
+      background: var(--ec-border);
+    }
+
+    [data-slot="reward-progress-fill"] {
+      display: block;
+      block-size: 100%;
+      border-radius: var(--cui-radius-full);
+      background: var(--cui-reward-progress-fill);
+      transform: translateX(calc(var(--_cui-progress) - 100%));
+      transition: transform var(--cui-duration-slow) var(--cui-ease-in-out);
+    }
+
+    /* Tiers layout */
+    [data-slot="reward-progress"][data-layout="tiers"] {
+      --_rp-marker: var(--cui-reward-progress-tier-marker);
+      --_rp-pad: var(--cui-space-4);
+      --_rp-pad-top: var(--cui-space-4);
+      padding-block: var(--_rp-pad-top) var(--cui-space-4);
+
+      &:has([data-slot="reward-progress-badge"]) {
+        --_rp-pad-top: max(var(--cui-space-4), var(--_rp-badge) + var(--cui-space-1-5));
+      }
+
+      & [data-slot="reward-progress-bar"] {
+        inset-block-start: calc(var(--_rp-pad-top) + var(--cui-reward-progress-tier-marker) / 2 - var(--cui-reward-progress-tier-bar) / 2);
+        block-size: var(--cui-reward-progress-tier-bar);
+      }
+
+      & [data-slot="reward-progress-step"] {
+        gap: var(--cui-space-0-5);
+      }
+
+      & [data-slot="reward-progress-marker"] {
+        margin-block-end: var(--cui-space-1-5);
+        border-width: calc(var(--ec-border-width) * 2);
+      }
+
+      & [data-slot="reward-progress-marker-content"] {
+        inline-size: var(--cui-space-5);
+        block-size: var(--cui-space-5);
+      }
+
+      &[data-variant="outline"] [data-slot="reward-progress-step"][data-status="current"] [data-slot="reward-progress-marker"] {
+        background: var(--ec-bg);
+        color: var(--ec-ink);
+      }
+
+      & [data-slot="reward-progress-label"] {
+        font-size: var(--ec-text-sm);
+        font-weight: var(--ec-weight-display);
+        line-height: var(--ec-leading-body);
+        overflow-wrap: break-word;
+        text-wrap: balance;
+      }
+
+      & [data-slot="reward-progress-note"] {
+        color: var(--ec-ink-muted);
+        font-size: var(--ec-text-xs);
+        font-weight: var(--cui-weight-medium);
+        line-height: var(--ec-leading-body);
+        overflow-wrap: break-word;
+        text-wrap: balance;
+      }
+    }
+
+    [data-slot="reward-progress-bonus"] {
+      max-inline-size: 100%;
+      color: var(--ec-ink);
+      font-size: var(--cui-text-2xs);
+      font-weight: var(--ec-weight-display);
+      line-height: var(--cui-space-4);
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+
+    /* Meter layout */
+    [data-slot="reward-progress"][data-layout="meter"] {
+      --_rp-marker: var(--cui-reward-progress-meter-marker);
+      --_rp-pad: var(--cui-space-2);
+      --_rp-pad-top: var(--cui-space-4);
+      --_rp-gap: 0px;
+      --_rp-tier: calc(100cqi / var(--_cui-reward-progress-count, 1));
+      --_rp-label-size: var(--ec-text-body);
+      --_rp-label-line: var(--cui-space-5);
+      --_rp-note-size: var(--ec-text-sm);
+      --_rp-note-line: calc(var(--ec-space-unit) * 4.5);
+      --_rp-inset: var(--cui-space-1);
+      padding-block: var(--_rp-pad-top) var(--cui-space-4);
+      border-radius: var(--cui-reward-progress-meter-radius);
+      corner-shape: var(--cui-corner-shape);
+      background: var(--ec-surface);
+
+      &:has([data-slot="reward-progress-badge"]) {
+        --_rp-pad-top: calc(var(--cui-space-4) + var(--_rp-badge) + var(--cui-space-1-5));
+      }
+
+      & [data-slot="reward-progress-bar"] {
+        inset-block-start: calc(
+          var(--_rp-pad-top) + var(--_rp-label-line) + var(--cui-space-2-5) + var(--cui-reward-progress-meter-marker) / 2 -
+            var(--cui-reward-progress-meter-bar) / 2
+        );
+        block-size: var(--cui-reward-progress-meter-bar);
+      }
+
+      & [data-slot="reward-progress-step"] {
+        gap: var(--cui-space-2-5);
+        padding-inline: var(--_rp-inset);
+      }
+
+      & :is([data-slot="reward-progress-label"], [data-slot="reward-progress-note"]) {
+        max-inline-size: 100%;
+        font-family: var(--ec-font-ui, var(--ec-font-display));
+      }
+
+      & [data-slot="reward-progress-label"] {
+        overflow: hidden;
+        font-size: var(--_rp-label-size);
+        font-weight: var(--ec-weight-display);
+        line-height: var(--_rp-label-line);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      & [data-slot="reward-progress-note"] {
+        color: var(--ec-ink-muted);
+        font-size: var(--_rp-note-size);
+        font-weight: var(--cui-weight-semibold);
+        line-height: var(--_rp-note-line);
+        overflow-wrap: break-word;
+        text-wrap: balance;
+        transition: color var(--ec-duration-fast) var(--ec-ease-out);
+      }
+
+      & [data-slot="reward-progress-step"][data-status="current"] [data-slot="reward-progress-note"] {
+        color: var(--ec-ink);
+      }
+    }
+
+    /* Narrow meters */
+    @container ec-reward-progress (inline-size <= 400px) {
+      [data-slot="reward-progress"][data-layout="meter"] > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-sm);
+        --_rp-label-line: calc(var(--ec-space-unit) * 4.5);
+        --_rp-note-size: var(--ec-text-xs);
+        --_rp-note-line: var(--cui-space-4);
+      }
+    }
+
+    @container ec-reward-progress (inline-size <= 300px) {
+      [data-slot="reward-progress"][data-layout="meter"]:has([data-slot="reward-progress-step"]:nth-child(4)) > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-xs);
+        --_rp-label-line: var(--cui-space-4);
+        --_rp-note-size: var(--cui-text-2xs);
+        --_rp-note-line: var(--cui-space-3-5);
+        --_rp-inset: var(--cui-space-0-5);
+      }
+    }
+
+    @container ec-reward-progress (inline-size <= 500px) {
+      [data-slot="reward-progress"][data-layout="meter"]:has([data-slot="reward-progress-step"]:nth-child(5)) > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-sm);
+        --_rp-label-line: calc(var(--ec-space-unit) * 4.5);
+        --_rp-note-size: var(--ec-text-xs);
+        --_rp-note-line: var(--cui-space-4);
+      }
+    }
+
+    @container ec-reward-progress (inline-size <= 375px) {
+      [data-slot="reward-progress"][data-layout="meter"]:has([data-slot="reward-progress-step"]:nth-child(5)) > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-xs);
+        --_rp-label-line: var(--cui-space-4);
+        --_rp-note-size: var(--cui-text-2xs);
+        --_rp-note-line: var(--cui-space-3-5);
+        --_rp-inset: var(--cui-space-0-5);
+      }
+    }
+
+    @container ec-reward-progress (inline-size <= 600px) {
+      [data-slot="reward-progress"][data-layout="meter"]:has([data-slot="reward-progress-step"]:nth-child(6)) > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-sm);
+        --_rp-label-line: calc(var(--ec-space-unit) * 4.5);
+        --_rp-note-size: var(--ec-text-xs);
+        --_rp-note-line: var(--cui-space-4);
+      }
+    }
+
+    @container ec-reward-progress (inline-size <= 450px) {
+      [data-slot="reward-progress"][data-layout="meter"]:has([data-slot="reward-progress-step"]:nth-child(6)) > :is([data-slot="reward-progress-bar"], [data-slot="reward-progress-list"]) {
+        --_rp-label-size: var(--ec-text-xs);
+        --_rp-label-line: var(--cui-space-4);
+        --_rp-note-size: var(--cui-text-2xs);
+        --_rp-note-line: var(--cui-space-3-5);
+        --_rp-inset: var(--cui-space-0-5);
+      }
+    }
+
+    /* Badge */
+    [data-slot="reward-progress-badge"] {
+      position: absolute;
+      inset-block-end: calc(100% + var(--cui-space-1-5));
+      inset-inline: calc(var(--_rp-pad, 0px) * -1);
+      inline-size: fit-content;
+      max-inline-size: calc(100% + var(--_rp-pad, 0px) * 2);
+      margin-inline: auto;
+      padding: calc(var(--cui-badge-padding-y) - var(--cui-badge-border-width)) calc(var(--cui-badge-padding-x) - var(--cui-badge-border-width));
+      overflow: hidden;
+      border: var(--cui-badge-border-width) solid transparent;
+      border-radius: var(--ec-radius-badge);
+      background: var(--ec-selected-border);
+      color: var(--ec-selected-border-fg, var(--ec-brand-fg));
+      font: var(--cui-weight-semibold) var(--cui-text-2xs) / var(--cui-leading-none) var(--ec-font-body);
+      letter-spacing: var(--cui-tracking-badge);
+      text-overflow: ellipsis;
+      text-transform: var(--ec-label-case, var(--cui-case-badge));
+      white-space: nowrap;
+      pointer-events: none;
+    }
+  }
+}
